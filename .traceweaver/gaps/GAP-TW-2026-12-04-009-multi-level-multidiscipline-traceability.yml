@@ -1,0 +1,53 @@
+gap_id: GAP-TW-2026-12-04-009
+status: open
+linked_intent: "INTENT-TW-001, INTENT-TW-003"
+linked_requirement: null
+proposed_requirement_ids: []
+clarification_question_id: null
+reason: >
+  The owner wants TraceWeaver to work on multidisciplinary projects (for
+  example mechanical, electrical, software, and operations together), not only
+  on code. That needs a traceable chain from user requirements to system
+  requirements, to discipline or subsystem requirements, to verification and
+  validation, and to recorded approvals at the end. Today the chain is shallower:
+    1. requirements.md and requirements-baseline-template.md hold one
+       requirement level (INTENT -> REQ). There is no user-requirement versus
+       system-requirement level, and no derived-from-parent-requirement link.
+    2. traceability-matrix-template.md has a "Source Need / Parent" column and a
+       System/Subsystem context, but no allocation of a requirement to a
+       discipline, subsystem, or owner team, and no check that each parent is
+       fully covered by its children.
+    3. Approval is a Status value plus a separate human approval record. There
+       is no per-level approval column (who approved, when, against which
+       baseline) and no final acceptance record that closes the chain.
+    4. Verification evidence assumes code-shaped artifacts (tested ref,
+       command). Non-software evidence (drawings, analyses, inspections,
+       test reports from a lab, supplier certificates) has no defined shape.
+    5. The tw-graph and code-anchor tooling projects code and Markdown only.
+owner_observation:
+  recorded_at: "2026-12-04"
+  channel: Claude Code session on branch claude/ce-3.40-refresh
+  text: >
+    We need to make sure we have traceability from user requirements to system
+    requirements to V&V and approvals at the end, so that we can apply this
+    framework not just in code but on multidisciplinary projects also.
+proposed_disposition: proposed_change
+proposed_direction: >
+  Add requirement levels (stakeholder need, user requirement, system
+  requirement, allocated discipline or subsystem requirement) with a parent
+  link on every derived requirement; an allocation table with owner and
+  discipline; a parent-coverage check; per-level approval fields with approver,
+  date, and baseline; discipline-neutral evidence types for verification; and a
+  final acceptance record per baseline. Extend requirement-quality-lint set
+  rules to flag orphans, childless parents, and unapproved levels. Validate on
+  one non-software or mixed pilot before any claim.
+owner: Oxiom Systems
+review_gate: tw-requirements-review of the proposed requirements, then tw-authority-gate
+created_at: "2026-12-04"
+implementation_rule: >
+  No implementation may use this gap as authority. It must first become
+  candidate requirements reviewed by tw-requirements-review and approved by the
+  owner.
+held_claims:
+  - multidisciplinary or hardware project support
+  - conformance with any systems-engineering standard
