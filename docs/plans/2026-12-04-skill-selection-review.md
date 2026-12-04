@@ -46,8 +46,9 @@ in the effectiveness review plan, or by the owner.
 
 ## 3. Facts
 
-- **Size.** The package has 55 skills. 19 are `ce-*`, holding about 24,000
-  Markdown lines. The other 36 are TraceWeaver skills plus `lfg`.
+- **Size.** The package has 55 skills. 18 are `ce-*`, holding about 23,800
+  Markdown lines. The other 37 are `lfg`, 28 `tw-*` wrappers, 7
+  systems-engineering runtime skills, and `using-agent-skills`.
 - **Wrapping.** Every packaged `ce-*` skill has a `tw-*` wrapper, except
   `ce-setup` (`tw-setup` does not call it).
 - **Review personas are lenses.** `tw-code-review` and `tw-doc-review` run
@@ -151,8 +152,8 @@ runtime. Curate them into three named sets, and drop the rest.
 | `ce-slack-researcher`, `ce-issue-intelligence-analyst` | They pull external organization data. That is a provenance risk, and it is not needed for the flow. |
 | `ce-session-historian` | Goes with `ce-sessions`. |
 
-The result is 11 code lenses, 7 document lenses and 9 research or support
-agents, down from 43 files.
+The result is 11 code lenses, 7 document lenses and 8 research or support
+agents (26 files), down from 43.
 
 ## 6. New Upstream 3.40.0 Skills
 
@@ -219,13 +220,13 @@ would need a candidate requirement before it is built.
 
 | Group | Before | After |
 |---|---:|---|
-| `ce-*` skills | 19 | 14, or 13 without Xcode |
-| `tw-*` wrappers and `lfg` | 31 | 27 or 28 (drop `tw-sessions`, retarget `tw-compound-refresh`, `tw-strategy` and `tw-setup`) |
+| `ce-*` skills | 18 | 14, or 13 without Xcode |
+| `tw-*` wrappers and `lfg` | 29 | 27 or 28 (drop `tw-sessions`; retire or retarget `tw-compound-refresh`; retarget `tw-strategy`) |
 | SE runtime skills | 7 | 8 (adds needs capture) |
-| Lens and agent files | 43 | 27, plus 4 or 5 SE lenses |
+| Lens and agent files | 43 | 26, plus 5 or 6 SE lenses |
 
 The lens and agent "After" figure counts the 11 code lenses, 7 document lenses
-and 9 research or support agents in section 5.
+and 8 research or support agents in section 5.
 
 ## 9. Order of Work
 
