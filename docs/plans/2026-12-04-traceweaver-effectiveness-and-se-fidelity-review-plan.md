@@ -2,7 +2,7 @@
 id: TW-PLAN-2026-12-04-EFFECTIVENESS-SE-FIDELITY-REVIEW-001
 status: revised_after_adversarial_challenge_awaiting_owner_q0_confirmation
 date: 2026-12-04
-revision: 3
+revision: 4
 authority_effect: none
 type: review plan (source evidence only; not implementation authority)
 ---
@@ -22,7 +22,7 @@ any evidence is collected.
 | **Q0 (primary)** | Is TraceWeaver worth its cost compared with (a) Compound Engineering alone and (b) Compound Engineering plus the lean `vv-evidence` skill? What would the owner lose by switching? | Keep / cut / enforce decision (section 5) |
 | Q1 | Does it do what we say, for the 10 claims that bear on Q0? | Status per claim: `PASS`, `PARTIAL`, `FAIL`, `UNVALIDATED`, `BLOCKED` |
 | Q2 | Is the systems-engineering practice right-sized for single-repo agent work? | About 12 principles, each scored *under*, *right* or *over* |
-| Q3 | What improves it, for real systems-engineering development work at a tier the review decides? | W4: target tier, an improvement design challenged by an independent reviewer, and a piloted result |
+| Q3 | What improves it for real systems-engineering development work, with the user choosing their engineering level? | W4: defined E1–E4 levels and a bootstrap level question, an improvement design challenged by an independent reviewer, and a piloted result |
 
 Unstated assumptions, now made explicit and open to challenge:
 
@@ -235,37 +235,64 @@ static claims. Behavioural claims need transcripts.
 ### W4 — Fable-led improvement for real systems-engineering work (Q3, final phase)
 
 The owner's end goal is a framework fit for real systems-engineering
-development work. The owner chose to let the review decide which tier of work
-that means. W4 runs only after the W1–W3 report and the section 5 decision
-exist. Fable leads W4.
+development work.
 
-1. **Choose the target tier.** Fable gets:
+**Design requirement (owner direction, 2026-12-04).** The framework must *ask
+each user which engineering level they want*, and then apply that level's
+practice set. It must not fix one tier for everyone.
+
+- The level is a project-level choice made at bootstrap (`tw-setup` / `tw-auto`
+  bootstrap). It is recorded in the Intent Contract and can be changed later
+  only through change control.
+- The existing per-work-item L0–L3 risk profiles (REQ-TW-082, still
+  `conditionally_approved`) then operate *within* the chosen level. They are not
+  a substitute for it.
+
+W4 runs only after the W1–W3 report and the section 5 decision exist. Fable
+leads W4.
+
+1. **Define the engineering levels and the question that selects one.**
+   Fable gets:
    - the W1–W3 report;
    - the section 5 decision;
    - the open gaps;
    - `vv-evidence`;
    - read access to the private source corpus.
 
-   It recommends one primary tier, with evidence for and against:
+   Fable defines the selectable levels. The starting candidates are:
 
-   | Tier | Scope |
+   | Level | Scope |
    |---|---|
-   | T1 | Single-repo agentic feature work (current scope) |
-   | T2 | Multi-repo product development with real stakeholders, interfaces, releases and change control (e.g. Vestro, Air Router) |
-   | T3 | Full hardware-plus-software systems: architecture, interface control, trade studies, MOE/MOP/TPM, hazard and FMEA, integration and test |
-   | T4 | Regulated or safety-critical work, with audit-grade evidence |
+   | E1 | Single-repo agentic feature work (current de facto scope) |
+   | E2 | Multi-repo product development with real stakeholders, interfaces, releases and change control (e.g. Vestro, Air Router) |
+   | E3 | Full hardware-plus-software systems: architecture, interface control, trade studies, MOE/MOP/TPM, hazard and FMEA, integration and test |
+   | E4 | Regulated or safety-critical work, with audit-grade evidence |
 
-   The owner chooses the tier. Fable's recommendation is input, not authority.
-2. **Improvement design.** For the chosen tier, Fable uses the private corpus
-   as its reference and produces:
-   - a practice map of the systems-engineering practices that tier genuinely
+   Fable also produces:
+   - **the bootstrap question.** A short plain-language choice that a
+     non-specialist can answer, with a one-line consequence for each level:
+     what you will be asked for and what you will get. If the user is unsure,
+     the recommended default is the lowest level that covers their stated
+     stakes.
+   - **what is in each level.** Which practices and artefacts each level adds,
+     and which mechanical gates it turns on.
+   - **how to change level.** Up or down mid-project: what has to be
+     backfilled, and how existing evidence is kept rather than faked.
+   - **the build order.** A recommendation for which level to build and prove
+     first, using W1–W3 evidence. The owner decides the build order; Fable's
+     recommendation is input, not authority. Higher levels may be published as
+     `held` until a pilot proves them.
+
+2. **Improvement design.** For each level in the build order, Fable uses the
+   private corpus as its reference and produces:
+   - a practice map of the systems-engineering practices that level genuinely
      needs, each marked *add*, *keep*, *mechanise*, *simplify* or *delete*;
-   - the minimum artefact set, meaning which files remain controlling and which
-     become derived views;
-   - which one or two gates must be mechanical, not advisory, with the cost
-     lesson from the removed 2026-07-22 PreToolUse hook addressed explicitly;
-   - how the framework scales down to small changes, so that tiering is built
-     in rather than added on;
+   - the minimum artefact set for that level, meaning which files remain
+     controlling and which become derived views;
+   - which gates must be mechanical, not advisory, with the cost lesson from
+     the removed 2026-07-22 PreToolUse hook addressed explicitly;
+   - how per-item L0–L3 scaling works inside the level, so that small changes
+     stay cheap;
    - success criteria that can be measured with the W1 rubric.
 
    **Distillation rule.** All public output is written in original
@@ -278,8 +305,10 @@ exist. Fable leads W4.
    `ce-adversarial-document-reviewer` persona. The aim is to avoid a model
    agreeing with itself. Fable answers with one revision, not an open loop.
 4. **Pilot before adoption.**
-   - Apply the design to one real project of the chosen tier for one bounded
-     change, for example Air Router for T2.
+   - Run the bootstrap level question with a real user. Check that they can
+     choose without help, and record their choice and their reason.
+   - Apply the design to one real project at the first-built level for one
+     bounded change, for example Air Router at E2.
    - Re-run the W1 rubric against that project's baseline.
    - Adopt the design only if it meets its own pre-registered success
      criteria.
