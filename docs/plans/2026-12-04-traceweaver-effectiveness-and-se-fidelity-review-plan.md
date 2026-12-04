@@ -231,6 +231,25 @@ static claims. Behavioural claims need transcripts.
 4. **Out of scope.** Wholesale rows from the 15288, NASA and MIL-STD process
    lists. A missing domain counts only if a W1 or W2 result shows it causing
    harm.
+5. **Multi-level, multidisciplinary traceability (owner observation,
+   2026-12-04).** Linked gap: `GAP-TW-2026-12-04-009` (on branch
+   `claude/ce-3.40-refresh`, PR #70).
+   - The owner wants a traceable chain: user requirements, then system
+     requirements, then discipline or subsystem requirements, then V&V, then
+     recorded approvals at the end.
+   - The chain must work on mixed projects (for example mechanical,
+     electrical, software and operations), not only on code.
+   - Score it in the right-sizing table like the other principles: is
+     TraceWeaver *under*, *right* or *over* for this need?
+   - Record what is missing today: requirement levels and parent links;
+     allocation to a discipline or subsystem; a parent-coverage check;
+     approval fields for each level; evidence types that are not code; and a
+     final acceptance record.
+   - This item is an explicit owner direction. It is not subject to the
+     item 4 rule that a missing domain must first show harm in W1 or W2.
+   - Any design for it belongs in W4. The gap is not authority until its
+     candidate requirements pass `tw-requirements-review` and
+     `tw-authority-gate`.
 
 ### W4 — Fable-led improvement for real systems-engineering work (Q3, final phase)
 
