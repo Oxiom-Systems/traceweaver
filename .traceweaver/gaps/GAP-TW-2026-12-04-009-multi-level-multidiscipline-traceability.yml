@@ -51,3 +51,15 @@ implementation_rule: >
 held_claims:
   - multidisciplinary or hardware project support
   - conformance with any systems-engineering standard
+owner_scope_decisions:
+  recorded_at: "2026-12-04"
+  channel: local Claude Code session on the owner's Mac
+  levels: >
+    Four levels: stakeholder need, user requirement, system requirement, and
+    discipline or subsystem requirement. Then verification and validation, and
+    a final approval record.
+  disciplines: not yet decided
+  pilot_project: >
+    Decide later. Candidate requirements may be written now. A mixed or
+    non-software pilot must be chosen and run before any claim of
+    multidisciplinary support.

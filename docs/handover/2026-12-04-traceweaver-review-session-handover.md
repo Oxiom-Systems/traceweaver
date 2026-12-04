@@ -289,3 +289,9 @@ and links to `GAP-TW-2026-12-04-009`.
   section 3.2 asks the effectiveness review to record.
 - Any later commit on a branch makes its receipt stale. Refresh again after
   each doc change.
+- Section 4, step 2 (owner decisions) is done. The answers are recorded as
+  D5 to D9 in the change record `CHG-TW-2026-12-04-001`, and as
+  `owner_scope_decisions` in `GAP-TW-2026-12-04-009`. The disciplines and the
+  pilot project for the gap are still open.
+- Next: section 4, step 3 (requirements review of REQ-TW-146 to 148 and the
+  candidate requirements from the gap).
