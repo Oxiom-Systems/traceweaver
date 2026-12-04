@@ -72,8 +72,8 @@ impact:
     otherwise approve?
 implementation_status:
   D3_runner_refusal: implemented_with_smoke_pending_review
-  D1_freeze_and_shrink: skill_selection_review_in_progress
-  D2_skill_selection: in_progress
+  D1_freeze_and_shrink: accepted_shrink_pending_skill_decisions
+  D2_skill_selection: review_written_owner_decision_pending (docs/plans/2026-12-04-skill-selection-review.md)
   D4_requirement_quality_scoring: implemented_candidate_pending_requirements_review_and_promotion_review
 approval:
   decision: owner_direction_recorded
