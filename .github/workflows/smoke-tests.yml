@@ -146,6 +146,12 @@ jobs:
       - name: Terra native-child routing contract
         run: scripts/traceweaver-smoke-terra-routing
 
+      - name: Off-host peer runner refusal smoke
+        run: scripts/traceweaver-smoke-offhost-runner-refusal
+
+      - name: Requirement quality lint smoke
+        run: scripts/traceweaver-smoke-requirement-quality-lint
+
       - name: Mandatory authority graph contract and freshness
         run: |
           scripts/traceweaver-smoke-tw-graph
@@ -186,12 +192,6 @@ jobs:
 
       - name: No-publication regression smoke
         run: scripts/traceweaver-smoke-no-publication
-
-      - name: Off-host peer runner refusal smoke
-        run: scripts/traceweaver-smoke-offhost-runner-refusal
-
-      - name: Requirement quality lint smoke
-        run: scripts/traceweaver-smoke-requirement-quality-lint
 
       - name: TraceWeaver skill-behavior regression smoke
         run: TRACEWEAVER_TW_SKILL_BEHAVIOR_RUNTIME=0 scripts/traceweaver-smoke-tw-skill-behavior
