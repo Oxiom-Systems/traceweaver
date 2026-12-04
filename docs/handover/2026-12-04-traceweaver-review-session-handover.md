@@ -265,3 +265,27 @@ Open the repo on the Mac, check out `claude/ce-3.40-refresh`, and start with:
 | Lint usage | `python3 <lint> requirements.md [--id REQ-TW-001] [--format json] [--allow-term WORD] [--fail-on major]` |
 | Runtime inventory (runner hashes) | `docs/validation/traceweaver-core-11-ce-runtime-inventory.md` |
 | CI workflow | `.github/workflows/smoke-tests.yml`. The two new smokes run before the tw-graph step. |
+
+## 7. Plans
+
+The plans are on two branches. A local session needs both.
+
+| Plan | Branch | PR | Path |
+|---|---|---|---|
+| Effectiveness and SE-fidelity review (main plan, challenged by Fable) | `claude/dazzling-ritchie-vguyl5` | [#69](https://github.com/Oxiom-Systems/traceweaver/pull/69) | `docs/plans/2026-12-04-traceweaver-effectiveness-and-se-fidelity-review-plan.md` |
+| Workflow base decision memo (freeze and shrink CE) | `claude/ce-3.40-refresh` | [#70](https://github.com/Oxiom-Systems/traceweaver/pull/70) | `docs/plans/2026-12-04-workflow-base-decision-memo.md` |
+| CE 3.40.0 inventory (evidence only; the refresh will not run) | `claude/ce-3.40-refresh` | [#70](https://github.com/Oxiom-Systems/traceweaver/pull/70) | `docs/plans/2026-12-04-ce-3.40.0-selected-refresh-plan.md` |
+| Skill selection review | `claude/ce-3.40-refresh` | [#70](https://github.com/Oxiom-Systems/traceweaver/pull/70) | `docs/plans/2026-12-04-skill-selection-review.md` |
+
+The main plan's W3 item 5 covers multi-level, multidisciplinary traceability
+and links to `GAP-TW-2026-12-04-009`.
+
+## 8. Local Session Log (2026-12-04)
+
+- Section 3.2 and 3.3 were done on the owner's Mac. Both refreshes and checks
+  returned `fresh`, and both receipts were pushed.
+- Each refresh took about 3 minutes. The peak memory footprint was about
+  19 GB (PR #70) and 17 GB (PR #69). This is the scaling defect that
+  section 3.2 asks the effectiveness review to record.
+- Any later commit on a branch makes its receipt stale. Refresh again after
+  each doc change.
