@@ -1,0 +1,143 @@
+change_id: CHG-TW-2026-12-04-001
+status: owner_direction_recorded_requirements_review_pending
+linked_intent: "INTENT-TW-002, INTENT-TW-003, INTENT-TW-004, INTENT-TW-005, INTENT-TW-008"
+reason: >
+  Upstream Compound Engineering moved from 3.20.0 to 3.40.0 in four months
+  (57 tags; about +29k/-15k lines on the selected surface), adding off-host
+  model routes, remote rule packs, and new publication paths that diverge from
+  TraceWeaver's authority model. Re-merging TraceWeaver overlays against that
+  churn (27 conflicting files at 3.40.0) costs more owner time than it returns.
+  Separately, requirement quality review lacks a characteristic-based score
+  grounded in the systems-engineering requirements guidance the project already
+  holds as private reference material.
+evidence:
+  - docs/plans/2026-12-04-workflow-base-decision-memo.md
+  - docs/plans/2026-12-04-ce-3.40.0-selected-refresh-plan.md
+owner: Oxiom Systems
+owner_direction:
+  recorded_at: "2026-12-04"
+  channel: Claude Code session on branch claude/ce-3.40-refresh
+  decisions:
+    D1: >
+      Accept freeze-and-shrink: keep the CE base pinned at 3.20.0, stop
+      tracking upstream, and move gradually toward TraceWeaver-native skills.
+    D2: >
+      Select the kept skill set by review of which CE, specialist, and
+      TraceWeaver systems-engineering skills benefit the workflow, rather than
+      by a fixed list.
+    D3: >
+      Add a runner-level off-host refusal to the packaged peer-job runners now.
+    D4: >
+      Add requirement quality scoring based on the INCOSE requirements writing
+      guidance, distilled into original TraceWeaver wording.
+  skill_selection_decisions:
+    recorded_at: "2026-12-04"
+    channel: local Claude Code session on the owner's Mac
+    source: answers to docs/plans/2026-12-04-skill-selection-review.md section 10
+    D5_candidate_drops: >
+      Accepted. The candidate drops in sections 4 and 5 of the skill selection
+      review may proceed, one change record and PR per step (section 9).
+    D6_ios_xcode: >
+      Keep ce-test-xcode, tw-test-xcode and ce-swift-ios-reviewer.
+    D7_hazard_failure_lens: >
+      Add the hazard and failure lens (section 7.1, item 6). It needs a
+      candidate requirement before it is built.
+    D8_needs_capture: >
+      needs-and-requirements-capture becomes a runtime skill and replaces the
+      candidate role of tw-grill.
+    D9_requirement_house_style: >
+      One obligation per requirement, written with "shall".
+proposed_requirements:
+  REQ-TW-146: >
+    The packaged CE-derived surface shall be pinned to a recorded upstream
+    version and shall not be refreshed from upstream unless a change record
+    approves that refresh. Each kept CE-derived skill shall be listed in a
+    skill selection record with its workflow role and replacement plan.
+  REQ-TW-147: >
+    Every packaged script that can start an off-host or cross-vendor model job
+    shall refuse to start it, independent of any wrapper, and a smoke test
+    shall prove the refusal for every packaged copy.
+  REQ-TW-148: >
+    Requirement review shall score each candidate requirement against a stated
+    set of individual-requirement quality characteristics and a stated set of
+    requirement-set characteristics, report the failing characteristic for each
+    finding, and separate mechanically checked findings from judgment findings.
+    The score shall inform, and shall not by itself grant or deny, approval.
+impact:
+  affected_requirements:
+    - REQ-TW-017
+    - REQ-TW-018
+    - REQ-TW-052
+    - REQ-TW-059
+    - REQ-TW-073
+  affected_components:
+    - plugins/traceweaver-core/skills/*/scripts/peer-job-runner.py
+    - plugins/traceweaver-core/skills/requirements-reviewer/SKILL.md
+    - plugins/traceweaver-core/skills/requirements-reviewer/references/requirement-quality-scoring.md
+    - plugins/traceweaver-core/skills/requirements-reviewer/references/requirements-review-finding-schema.md
+    - plugins/traceweaver-core/skills/requirements-reviewer/scripts/requirement-quality-lint.py
+    - plugins/traceweaver-core/skills/tw-requirements-review
+    - plugins/traceweaver-core/references/ce-upstream-source-inventory.md
+    - docs/validation/traceweaver-core-11-ce-runtime-inventory.md
+  affected_tests:
+    - scripts/traceweaver-smoke-offhost-runner-refusal
+    - scripts/traceweaver-audit-ce-closure
+    - scripts/traceweaver-smoke-requirement-quality-lint
+  affected_validation_questions: >
+    Does a frozen, smaller CE surface keep the workflow usable with less upkeep?
+    Do quality scores help a reviewer reject weak requirements they would
+    otherwise approve?
+implementation_status:
+  D3_runner_refusal: implemented_with_smoke_pending_review
+  D1_freeze_and_shrink: accepted_skill_decisions_recorded_shrink_not_started
+  D2_skill_selection: owner_decisions_recorded_D5_to_D9 (docs/plans/2026-12-04-skill-selection-review.md)
+  D4_requirement_quality_scoring: implemented_candidate_pending_requirements_review_and_promotion_review
+approval:
+  decision: owner_direction_recorded
+  decision_source: owner message in session, 2026-12-04
+  next_gate: tw-requirements-review of REQ-TW-146..148 before they enter requirements.md
+held_claims:
+  - formal conformance or compliance with any INCOSE, ISO, or IEEE document
+  - upstream parity with CE 3.40.0
+  - off-host CE model execution
+  - remote Compound Packs
+  - runtime-equivalent CE behavior
+  - release or publication beyond the separately gated 0.6.1 route
+d4_evidence:
+  lint_run_on_baseline: >
+    requirement-quality-lint.py over requirements.md scanned 128 requirements:
+    0 with a block finding, 96 whose worst finding is major, 20 minor, 12 clean
+    or note-only. Most frequent rules: RQL-07 multi-sentence (87), RQL-06 slash
+    (72), RQL-08 more than one binding term (63), RQL-17 over 60 words (48),
+    RQL-02 non-binding modal (33), RQL-03 vague word (27). Every row carries
+    intent, verification, validation, source, and status, so no field rule
+    fired. These are mechanical candidates for a set-level house-style finding,
+    not 96 separate defects; the owner decides whether the baseline adopts the
+    one-obligation statement style before any rewrite.
+  wrapper_note: >
+    tw-requirements-review SKILL.md was not edited because its source hash is
+    pinned in skill-execution-contracts.yml; it already loads
+    requirements-reviewer, which now requires the characteristic profile.
+promotion_review:
+  candidate_baseline: claude/ce-3.40-refresh
+  target_repo: Oxiom-Systems/traceweaver
+  target_path: plugins/traceweaver-core/skills/requirements-reviewer
+  reviewed_files:
+    - references/requirement-quality-scoring.md
+    - scripts/requirement-quality-lint.py
+    - tests/requirement-quality-lint-fixture.md
+  private_source_mapping_removed: true
+  copied_text_found: false
+  copied_table_or_diagram_found: false
+  close_paraphrase_found: not_determined
+  public_source_links_only: true
+  standards_conformance_claim: false
+  runtime_private_dependency: false
+  approved_for_public_candidate: false
+  reviewer: pending_human
+  notes: >
+    Wording, characteristic names, questions, score scale, rule IDs, severities,
+    and examples are original TraceWeaver text. The characteristic set and rule
+    themes cover the same ground as widely published requirements-writing
+    guidance, so a human reviewer must confirm the tables are not a renamed
+    version of a source table before this is approved for release.

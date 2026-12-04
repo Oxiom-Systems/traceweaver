@@ -11,6 +11,13 @@ requirement_id: SREQ-001
 requirement_text: "..."
 requirement_type: system_requirement
 quality_score: 2
+characteristic_profile: "I1:2 I2:- I3:0 I4:2 I5:2 I6:- I7:0 I8:- I9:1 I10:2"
+failing_characteristics:
+  - RQC-I3
+  - RQC-I7
+finding_basis: mechanical
+rule_ids:
+  - RQL-03
 severity: block
 failed_checks:
   - ambiguous
@@ -33,6 +40,10 @@ human_approval_required: true
 | `requirement_text` | Exact reviewed text when safe to include |
 | `requirement_type` | Current or recommended type |
 | `quality_score` | 0-5 summary score |
+| `characteristic_profile` | Per-characteristic values from `requirement-quality-scoring.md`; `-` means not assessed |
+| `failing_characteristics` | `RQC-*` IDs this finding fails |
+| `finding_basis` | `mechanical` (lint rule) or `judgment` (reviewer decision) |
+| `rule_ids` | `RQL-*` or `RQS-*` rule IDs for mechanical findings; empty for judgment |
 | `severity` | `block`, `major`, `minor`, or `note` |
 | `failed_checks` | Machine-readable issue tags |
 | `issue` | Plain explanation |

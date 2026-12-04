@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge: CE versus Superpowers as the TraceWeaver workflow base</title>
+<script type="application/yaml" id="frontmatter">
+id: TW-CHALLENGE-2026-12-04-WORKFLOW-BASE-001
+title: "Challenge: CE versus Superpowers as the TraceWeaver workflow base"
+type: review
+status: source_evidence_awaiting_owner_decision
+date: 2026-12-04
+authority_effect: none
+subject: docs/plans/2026-12-04-workflow-base-decision-memo.md
+related: [CHG-TW-2026-12-04-001, GAP-TW-2026-12-04-009, TW-PLAN-2026-12-04-EFFECTIVENESS-SE-FIDELITY-REVIEW-001]
+</script>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --text: #1a1c1f;
+  --muted: #5c6470;
+  --rule: #dfe3e8;
+  --accent: #2b5fd9;
+  --code-bg: #f2f4f7;
+  --note-bg: #eef3fd;
+  --note-edge: #2b5fd9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181c;
+    --surface: #1e2127;
+    --text: #e6e8eb;
+    --muted: #9aa3af;
+    --rule: #2e333c;
+    --accent: #7aa2f7;
+    --code-bg: #21242b;
+    --note-bg: #1c2231;
+    --note-edge: #7aa2f7;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 3rem 1.5rem 6rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+main { max-width: 46rem; margin: 0 auto; }
+
+h1, h2, h3 { line-height: 1.25; font-weight: 650; }
+h1 { font-size: 1.9rem; margin: 0 0 .4rem; letter-spacing: -.015em; }
+h2 { font-size: 1.3rem; margin: 2.6rem 0 .8rem; letter-spacing: -.01em; }
+h3 { font-size: 1.05rem; margin: 1.8rem 0 .5rem; }
+
+p, li { margin: 0 0 .8rem; }
+ul, ol { padding-left: 1.35rem; }
+li { margin-bottom: .35rem; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.4rem 0; }
+
+.meta {
+  color: var(--muted);
+  font-size: .875rem;
+  margin: 0 0 2rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.meta code { background: none; padding: 0; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: .875em;
+  background: var(--code-bg);
+  padding: .12em .35em;
+  border-radius: 3px;
+}
+
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: .9rem 1.1rem;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85rem; }
+
+.table-wrap { overflow-x: auto; margin: 0 0 1.2rem; }
+table { border-collapse: collapse; width: 100%; font-size: .925rem; }
+th, td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 620; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+
+blockquote.note {
+  margin: 0 0 1.2rem;
+  padding: .8rem 1.1rem;
+  background: var(--note-bg);
+  border-left: 3px solid var(--note-edge);
+  border-radius: 0 5px 5px 0;
+}
+blockquote.note > :last-child { margin-bottom: 0; }
+
+section[id] { scroll-margin-top: 1.5rem; }
+.uid {
+  display: inline-block;
+  font: 600 .7rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--accent);
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: .25em .4em;
+  margin-right: .5em;
+  vertical-align: .12em;
+}
+
+pre.mermaid { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Challenge: CE versus Superpowers as the TraceWeaver workflow base</h1>
+<p class="meta">Source evidence only. It does not change owner decision D1. Subject: <code>docs/plans/2026-12-04-workflow-base-decision-memo.md</code>. Written 2026-12-04 in a local session, after an independent advisor challenge.</p>
+
+<blockquote class="note"><p><strong>Result.</strong> The memo's verdict (freeze and shrink CE, no switch to Superpowers) still holds on the local evidence. But its argument is weaker than it reads. It omits one option, and it decides on text reading, not on behaviour. One owner decision is needed (section 5).</p></blockquote>
+
+<section id="challenges">
+<h2>1. Challenges to the memo</h2>
+<ol>
+<li><span class="uid">CH-1</span><strong>Wrong CE surface measured.</strong> The memo compares CE 3.40.0 (17 skills). TraceWeaver is pinned at 3.20.0 and, after D5, keeps 14 skills and 26 agents. Re-measure against the kept surface.</li>
+<li><span class="uid">CH-2</span><strong>The shrink is smaller than recommended.</strong> The memo proposed 6 engines and deletion of off-host files. The skill review keeps 14 skills, and D3 refuses off-host jobs rather than deleting the files.</li>
+<li><span class="uid">CH-3</span><strong>Overlay cost is counted on one side only.</strong> The CE overlay is measured. The Superpowers overlay is not estimated. Its "fit problems" come from reading text.</li>
+<li><span class="uid">CH-4</span><strong>Some fit problems fall away under decisions already made.</strong>
+  <ul>
+  <li>The "1% rule" is in <code>using-superpowers</code>. TraceWeaver has its own SessionStart hook and need not package that skill.</li>
+  <li>The hard brainstorm-to-plan chain is in <code>brainstorming</code>. D8 replaces brainstorm with native needs capture.</li>
+  <li>The TDD "Iron Law" applies to the work step. It matches the owner's own lean TDD rule.</li>
+  <li>Most coverage gaps are skills now dropped (D5), a compound loop with one learning, or work TraceWeaver owns. The real gaps are doc review and review-lens depth.</li>
+  </ul></li>
+<li><span class="uid">CH-5</span><strong>The hybrid option is missing.</strong> The memo offers only "CE as base" or "Superpowers as base". The end state is TraceWeaver-native either way (C-lite). GAP-TW-2026-12-04-009 is not code-shaped, so neither base helps there. The missing option: a TraceWeaver-owned spine, with an engine chosen per step, and Superpowers as a donor for work, verification and debug only.</li>
+<li><span class="uid">CH-6</span><strong>Decision by reading, not behaviour.</strong> Memo recommendation 4 excludes a Superpowers arm from W1. That repeats the failure the effectiveness review set out to find.</li>
+</ol>
+</section>
+
+<section id="checks">
+<h2>2. Local checks (2026-12-04, branch <code>claude/ce-3.40-refresh</code>)</h2>
+<div class="table-wrap"><table>
+<tr><th>Check</th><th>Result</th><th>Effect on the challenge</th></tr>
+<tr><td>Do the intents name CE?</td><td>Yes. INTENT-TW-004 says "Preserve the Compound Engineering workflow". INTENT-TW-007 and 008 say "based on" and "repackage" CE.</td><td>Any engine swap, hybrid included, is a stakeholder-intent change. It needs a change record and requirements review. This weakens CH-5 as a near-term step.</td></tr>
+<tr><td>Overlay size in kept CE engines (keyword count, approximate)</td><td><code>ce-work</code>: about 57 of 544 SKILL.md lines. <code>ce-commit-push-pr</code>: about 15 of 170. <code>ce-debug</code>: about 10 of 305. <code>ce-code-review</code>: about 15 of 570.</td><td>The overlay is about 3 to 10 percent per engine. With the freeze, there is no upstream merge cost. The Superpowers side is not measured (needs a clone).</td></tr>
+<tr><td>Test and evidence coupling to CE files</td><td>8 of 51 smoke scripts name <code>ce-work</code>, <code>ce-debug</code> or <code>ce-commit</code>. 7 scripts name <code>skills/ce-*</code> paths.</td><td>Migration cost is moderate, not large.</td></tr>
+<tr><td>Is a local commit gated?</td><td>Partly. <code>traceweaver-controlled-autonomy-policy.md</code> lines 32 to 33: no agent may commit meaningful behavior unless the work points to intent and authority. Lines 143 to 148: <code>tw-auto</code> must stop before a direct commit, push or PR, and only <code>tw-commit-push-pr</code> issues the publication capsule.</td><td>Superpowers <code>writing-plans</code> commits plan files without that check. A plan commit is not clearly "meaningful behavior", so the overlay need is likely but smaller than the memo implies.</td></tr>
+</table></div>
+<p>Not checked: current Superpowers facts. That needs a clone of <code>obra/superpowers</code>, which needs owner approval.</p>
+</section>
+
+<section id="verdict">
+<h2>3. Verdict</h2>
+<ul>
+<li>Keep D1 (freeze and shrink CE) for now. With the freeze, the CE upkeep cost is close to zero. A switch costs an intent change and moderate migration, for an unmeasured gain.</li>
+<li>The memo should add the hybrid option (CH-5) as the named path for C-lite. When a CE engine is replaced, choose per step between a native skill and a Superpowers-derived skill (MIT, with attribution).</li>
+<li>The memo's claim that the switch is "only about 2.5 times smaller" stays unverified until the kept surface is re-measured (CH-1).</li>
+</ul>
+</section>
+
+<section id="test">
+<h2>4. The test that would settle it</h2>
+<p>Add one small Superpowers-donor arm to W1 of the effectiveness review, for the work and verification steps only. Use the same seeded task and blind scoring as the CE arm. If the donor arm gives equal or better results with fewer overlay lines, replace <code>ce-work</code> first under C-lite. If not, the memo stands.</p>
+</section>
+
+<section id="decision">
+<h2>5. Owner decision needed</h2>
+<p>Add the Superpowers-donor arm to W1 (this needs a clone of <code>obra/superpowers</code>), or keep W1 CE-only as the memo recommends?</p>
+</section>
+</main>
+</body>
+</html>

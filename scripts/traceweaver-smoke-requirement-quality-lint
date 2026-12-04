@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Smoke for the requirements-reviewer mechanical quality lint (CHG-TW-2026-12-04-001, D4).
+set -euo pipefail
+export LANG=C.UTF-8 LC_ALL=C.UTF-8
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SKILL="$ROOT/plugins/traceweaver-core/skills/requirements-reviewer"
+LINT="$SKILL/scripts/requirement-quality-lint.py"
+FIXTURE="$SKILL/tests/requirement-quality-lint-fixture.md"
+TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
+
+python3 "$LINT" "$FIXTURE" --format json > "$TMP/fixture.json"
+python3 - "$TMP/fixture.json" <<'PY'
+import json, sys
+r = json.load(open(sys.argv[1]))
+reqs = {}
+for x in r["requirements"]:
+    reqs.setdefault(x["id"], x)
+def rules(i): return {f["rule"] for f in reqs[i]["findings"]}
+def fail(msg): sys.exit(f"requirement_quality_lint_smoke=failed {msg}")
+checks = {
+    "FX-001": (set(), {"RQL-01","RQL-02","RQL-03","RQL-08"}),
+    "FX-002": ({"RQL-01","RQL-02","RQL-03","RQL-04"}, set()),
+    "FX-003": ({"RQL-05"}, {"RQL-01"}),
+    "FX-004": ({"RQL-08"}, set()),
+    "FX-005": ({"RQL-07","RQL-08","RQL-12","RQL-20"}, set()),
+    "FX-006": ({"RQL-06","RQL-19","RQL-21","RQL-22","RQL-23","RQL-24"}, set()),
+    "FX-007": ({"RQL-01","RQL-15"}, set()),
+    "FX-008": ({"RQL-18"}, {"RQL-06","RQL-01"}),
+}
+for rid, (must, must_not) in checks.items():
+    got = rules(rid)
+    if not must <= got: fail(f"{rid} missing {sorted(must-got)}")
+    if got & must_not: fail(f"{rid} unexpected {sorted(got & must_not)}")
+p1 = reqs["FX-001"]["profile"]
+if any(p1[c] != 2 for c in ["I3","I4","I5","I7","I9","I10"]): fail(f"FX-001 profile {p1}")
+if any(p1[c] != "-" for c in ["I1","I2","I6","I8"]): fail("judgment characteristics must stay unassessed")
+if reqs["FX-006"]["profile"]["I7"] != 0 or "RQC-I10" not in reqs["FX-006"]["gating_zero"]: fail("FX-006 gating")
+setrules = {f["rule"] for f in r["set"]["findings"]}
+if not {"RQS-01","RQS-02","RQS-04"} <= setrules: fail(f"set rules {sorted(setrules)}")
+if r["set"]["profile"]["S2"] != 0: fail("S2 must be 0 with a duplicate ID")
+if "approval" in json.dumps(r["requirements"]).lower(): fail("lint output must not carry an approval decision")
+PY
+
+# Determinism: identical input gives identical output.
+python3 "$LINT" "$FIXTURE" --format json > "$TMP/again.json"
+cmp -s "$TMP/fixture.json" "$TMP/again.json" || { echo "requirement_quality_lint_smoke=failed nondeterministic"; exit 1; }
+
+# --fail-on gates the exit code; the default never fails.
+python3 "$LINT" "$FIXTURE" > /dev/null
+if python3 "$LINT" "$FIXTURE" --fail-on block > /dev/null; then echo "requirement_quality_lint_smoke=failed fail-on"; exit 1; fi
+python3 "$LINT" --text "The service shall respond within 2 seconds." --fail-on minor > /dev/null
+
+# --allow-term exempts a project-defined word.
+python3 "$LINT" --text "Each meaningful change shall cite an approved requirement." --allow-term meaningful --fail-on major > /dev/null
+
+# The live baseline parses and every table row is scanned.
+python3 "$LINT" "$ROOT/requirements.md" --format json > "$TMP/baseline.json"
+python3 - "$TMP/baseline.json" "$ROOT/requirements.md" <<'PY'
+import json, re, sys
+r = json.load(open(sys.argv[1]))
+ids = set(re.findall(r"^\| (REQ-TW-\d+) \|", open(sys.argv[2], encoding="utf-8").read(), re.M))
+scanned = {x["id"] for x in r["requirements"]}
+if ids - scanned: sys.exit(f"requirement_quality_lint_smoke=failed unscanned {sorted(ids - scanned)[:5]}")
+print(f"requirement_quality_lint_smoke=passed fixture_rows=10 baseline_requirements={len(scanned)}")
+PY

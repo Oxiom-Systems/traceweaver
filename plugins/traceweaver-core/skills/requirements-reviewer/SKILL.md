@@ -32,6 +32,10 @@ Load only what the review needs:
   `references/requirements-review-finding-schema.md` for substantive reviews.
 - Load `references/requirement-types-and-attributes.md` when classifying
   requirements or checking metadata.
+- Load `references/requirement-quality-scoring.md` for substantive reviews. It
+  defines the per-characteristic profile (`RQC-I1` to `RQC-I10` for each
+  requirement, `RQC-S1` to `RQC-S6` for the set), the mechanical rules
+  (`RQL-*`, `RQS-*`), and the gating characteristics.
 - Load `references/requirement-language-rules.md` when writing findings about
   ambiguity, weak language, compound requirements, or implementation leakage.
 - Load `references/verification-validation-guide.md` when reviewing
@@ -97,7 +101,29 @@ Check whether the requirement is:
 - implementation-neutral unless it is explicitly a constraint
 - at the right level of abstraction
 
-Use the score only to summarize quality:
+Then score the characteristic profile from
+`references/requirement-quality-scoring.md`:
+
+1. Run the mechanical lint when the requirements are in a Markdown table or can
+   be passed as text:
+   `python3 scripts/requirement-quality-lint.py <file.md> [--id ID] [--allow-term WORD] [--format json]`.
+   Pass `--allow-term` only for words the project defines elsewhere, and say so
+   in the report.
+2. Treat each mechanical hit as evidence, not a verdict. Confirm or dismiss it
+   with a stated reason.
+3. Score the judgment characteristics (`RQC-I1` Needed, `RQC-I2` Right level,
+   `RQC-I6` Achievable, `RQC-I8` Accurate, and set characteristics `RQC-S1`,
+   `RQC-S3`, `RQC-S6`) yourself. Leave a characteristic as `-` when you cannot
+   judge it, and never report `-` as passing.
+4. Mark every finding `mechanical` or `judgment`, and name the failing
+   characteristic.
+5. A `0` on a gating characteristic (`RQC-I3`, `RQC-I5`, `RQC-I7`, `RQC-I8`,
+   `RQC-I10`) rules out `Can approve`.
+
+The profile informs the approval decision. It never grants or denies approval
+by itself.
+
+Use the 0-5 score only to summarize quality, after the profile:
 
 | Score | Meaning | Default Status |
 |---:|---|---|
@@ -163,8 +189,12 @@ Reclassify: N
 
 ## Requirement Quality Scores
 
-| Requirement | Type | Score | Status |
-|---|---|---:|---|
+| Requirement | Type | Profile | Score | Status |
+|---|---|---|---:|---|
+
+## Set Profile
+
+S1:_ S2:_ S3:_ S4:_ S5:_ S6:_ (mechanical counts: scanned, with block, with major, top rules)
 
 ## Findings
 
@@ -224,6 +254,9 @@ Before finishing the review, confirm:
 - [ ] Candidate requirements were separated from ideas, assumptions, design
       notes, constraints, and evidence.
 - [ ] Each requirement has a type or a missing-type finding.
+- [ ] Each requirement has a characteristic profile, and each finding names its
+      basis (`mechanical` or `judgment`) and failing characteristic.
+- [ ] The set profile is reported.
 - [ ] Each requirement has an approval-readiness decision.
 - [ ] Blocked items explain why they cannot become implementation authority.
 - [ ] Verification and validation concerns are separate.
