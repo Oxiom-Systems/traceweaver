@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Challenge: requirement quality scoring (D4)</title>
+<script type="application/yaml" id="frontmatter">
+id: TW-CHALLENGE-2026-12-04-REQUIREMENT-QUALITY-SCORING-001
+title: "Challenge: requirement quality scoring (D4)"
+type: review
+status: source_evidence_awaiting_owner_decision
+date: 2026-12-04
+authority_effect: none
+subject:
+  - plugins/traceweaver-core/skills/requirements-reviewer/references/requirement-quality-scoring.md
+  - plugins/traceweaver-core/skills/requirements-reviewer/scripts/requirement-quality-lint.py
+related: [CHG-TW-2026-12-04-001, REQ-TW-148, GAP-TW-2026-12-04-009]
+</script>
+<style>
+:root {
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --text: #1a1c1f;
+  --muted: #5c6470;
+  --rule: #dfe3e8;
+  --accent: #2b5fd9;
+  --code-bg: #f2f4f7;
+  --note-bg: #eef3fd;
+  --note-edge: #2b5fd9;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181c;
+    --surface: #1e2127;
+    --text: #e6e8eb;
+    --muted: #9aa3af;
+    --rule: #2e333c;
+    --accent: #7aa2f7;
+    --code-bg: #21242b;
+    --note-bg: #1c2231;
+    --note-edge: #7aa2f7;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 3rem 1.5rem 6rem;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+main { max-width: 46rem; margin: 0 auto; }
+
+h1, h2, h3 { line-height: 1.25; font-weight: 650; }
+h1 { font-size: 1.9rem; margin: 0 0 .4rem; letter-spacing: -.015em; }
+h2 { font-size: 1.3rem; margin: 2.6rem 0 .8rem; letter-spacing: -.01em; }
+h3 { font-size: 1.05rem; margin: 1.8rem 0 .5rem; }
+
+p, li { margin: 0 0 .8rem; }
+ul, ol { padding-left: 1.35rem; }
+li { margin-bottom: .35rem; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.4rem 0; }
+
+.meta {
+  color: var(--muted);
+  font-size: .875rem;
+  margin: 0 0 2rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.meta code { background: none; padding: 0; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: .875em;
+  background: var(--code-bg);
+  padding: .12em .35em;
+  border-radius: 3px;
+}
+
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: .9rem 1.1rem;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+pre code { background: none; padding: 0; font-size: .85rem; }
+
+.table-wrap { overflow-x: auto; margin: 0 0 1.2rem; }
+table { border-collapse: collapse; width: 100%; font-size: .925rem; }
+th, td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 620; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+
+blockquote.note {
+  margin: 0 0 1.2rem;
+  padding: .8rem 1.1rem;
+  background: var(--note-bg);
+  border-left: 3px solid var(--note-edge);
+  border-radius: 0 5px 5px 0;
+}
+blockquote.note > :last-child { margin-bottom: 0; }
+
+section[id] { scroll-margin-top: 1.5rem; }
+.uid {
+  display: inline-block;
+  font: 600 .7rem/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--accent);
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: .25em .4em;
+  margin-right: .5em;
+  vertical-align: .12em;
+}
+
+pre.mermaid { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>Challenge: requirement quality scoring (D4)</h1>
+<p class="meta">Source evidence only. No rule or script is changed by this document. REQ-TW-148 is still a candidate. Written 2026-12-04 in a local session, after an independent advisor challenge. Each gap below is named by the probe that found it. This document does not compare the rubric with any external guide and makes no conformance claim.</p>
+
+<blockquote class="note"><p><strong>Result.</strong> The scoring has a sound shape: two levels, a mechanical versus judgment basis, and gating characteristics. But the lint breaks two of its own reference rules, its gate cannot fire on statement text, owner decision D9 is not encoded, and simple probes pass clean. Fix these before REQ-TW-148 goes to review.</p></blockquote>
+
+<section id="defects">
+<h2>1. Defects (the tool against its own reference)</h2>
+<ol>
+<li><span class="uid">QS-1</span><strong>Unassessed shows as passing.</strong> With <code>--text</code> (no fields), the profile prints <code>I7:2</code> and <code>I10:2</code>. I10 is checked only from fields. Cause: <code>requirement-quality-lint.py</code> line 401 sets <code>assessed</code> to every mechanical characteristic, whatever fields are present. The reference says an unassessed characteristic must never show as passing. The same fault occurs for a table without a verification column.</li>
+<li><span class="uid">QS-2</span><strong>A clean lint becomes a 2.</strong> For I3, I4, I5 and I7, no finding gives <code>2</code>. The reference forbids a reviewer to give 2 only because no rule fired. The lint does exactly that. A text-only rule can show a defect; it cannot show that a characteristic is met.</li>
+<li><span class="uid">QS-3</span><strong>The gate cannot fire on text.</strong> Only <code>block</code> caps at 0, and the only block rules are field or set rules (RQL-19, RQL-21, RQS-01). REQ-TW-146 has three <code>shall</code> terms and still reports <code>gating_zero=0</code>. I8 (Accurate) has no rule, which is correct, but it means the gate rests on judgment that the report does not ask for.</li>
+</ol>
+</section>
+
+<section id="d9">
+<h2>2. Owner decision D9 is not encoded</h2>
+<ul>
+<li>D9: one obligation per requirement, written with <code>shall</code>.</li>
+<li>Probe: "The system must log each failed login." passes clean. RQS-03 (mixed vocabulary) is only a note, and RQL-07 (more than one sentence) is only minor.</li>
+<li>Proposal: make house style a setting (binding term, and the severity of RQL-07 and RQL-08), not a hard-coded rule.</li>
+<li><strong>Unpriced cost.</strong> Splitting about 90 approved rows changes IDs, trace links, the Intent Contract and the graph. The owner must choose a scope (section 6).</li>
+</ul>
+</section>
+
+<section id="coverage">
+<h2>3. Coverage holes (local probes, 2026-12-04)</h2>
+<div class="table-wrap"><table>
+<tr><th>Probe statement</th><th>Lint result</th><th>Expected</th></tr>
+<tr><td>The pump shall deliver TBD litres per minute.</td><td>clean</td><td>Placeholder value: fails I4 and I7.</td></tr>
+<tr><td>The system shall support user login.</td><td>clean</td><td>Weak verb (<code>support</code>): fails I3 and I7.</td></tr>
+<tr><td>The tool shall handle errors.</td><td>clean</td><td>Weak verb (<code>handle</code>) and open object: fails I3, I4 and I7.</td></tr>
+<tr><td>The controller shall respond within 5.</td><td>clean</td><td>Number with no unit: fails I3 and I7.</td></tr>
+<tr><td>The valve shall open and/or close on command.</td><td>minor (slash rule only)</td><td>Two obligations: fails I5.</td></tr>
+<tr><td>The system must log each failed login.</td><td>clean</td><td>Breaks D9 house style: fails I9.</td></tr>
+</table></div>
+<p>Candidate new rules, in original TraceWeaver wording: placeholder values (<code>TBD</code>, <code>TBC</code>, <code>TBR</code>); weak verbs with no measurable object; numbers with no unit or tolerance; <code>and/or</code> and joined verbs as more than one obligation. Each needs a failing fixture row first.</p>
+</section>
+
+<section id="value">
+<h2>4. No evidence that the score helps</h2>
+<ul>
+<li>96 of 128 baseline rows score <code>major</code>. At that rate the signal is noise to a reviewer.</li>
+<li>There is no seeded-defect test (known bad rows the lint must catch) and no false-alarm rate (known good rows it must pass).</li>
+<li>The smoke runs the real <code>requirements.md</code>, but it checks the row count and determinism, not catch rate.</li>
+<li>The open validation question in the change record ("Do quality scores help a reviewer reject weak requirements they would otherwise approve?") has no test planned. Add one to W1 of the effectiveness review.</li>
+</ul>
+</section>
+
+<section id="levels">
+<h2>5. One level only (GAP-TW-2026-12-04-009)</h2>
+<ul>
+<li>The owner chose four levels: stakeholder need, user requirement, system requirement, discipline or subsystem requirement.</li>
+<li>A stakeholder need is not a <code>shall</code> statement. RQL-01 would flag every need. Each level needs its own statement pattern.</li>
+<li>RQL-21 checks for a parent intent, not a parent requirement. Set rules are missing for orphan requirements, parents with no children, and unapproved levels.</li>
+<li>Evidence fields assume code. Field rules for non-code evidence (analysis, inspection, lab report, certificate) do not exist.</li>
+</ul>
+</section>
+
+<section id="order">
+<h2>6. Proposed order and owner decision</h2>
+<ol>
+<li>Fix QS-1 to QS-3 first, each with a failing smoke case before the fix.</li>
+<li>Encode D9 as a house-style setting.</li>
+<li>Add the coverage rules in section 3, each with a failing fixture row.</li>
+<li>Add a seeded-defect set and measure catch rate and false-alarm rate.</li>
+<li>Add level-aware rules only after GAP-009 candidate requirements are approved.</li>
+</ol>
+<p><strong>Owner decision:</strong> apply D9 to new and changed requirements only, or rewrite the whole approved baseline?</p>
+</section>
+</main>
+</body>
+</html>
