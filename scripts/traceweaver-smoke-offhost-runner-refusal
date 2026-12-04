@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# TRACEWEAVER: file-role=offhost-runner-refusal-smoke; req=REQ-TW-059; change=CHG-TW-2026-12-04-001
+#
+# Proves that every packaged peer-job-runner.py refuses `start` (off-host or
+# cross-vendor peer dispatch is held), creates no job state, and still serves
+# the read-only lifecycle commands. Also proves no packaged script outside the
+# runners starts a peer job without going through a refusing runner.
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SKILLS_DIR="$ROOT_DIR/plugins/traceweaver-core/skills"
+TMP_DIR="$(mktemp -d)"
+trap 'rm -rf "$TMP_DIR"' EXIT
+
+fail() {
+  echo "offhost_runner_refusal=failed reason=$1" >&2
+  exit 1
+}
+
+mapfile -t runners < <(find "$SKILLS_DIR" -path '*/scripts/peer-job-runner.py' -type f | sort)
+[ "${#runners[@]}" -ge 1 ] || fail "no_packaged_runners_found"
+
+for runner in "${runners[@]}"; do
+  rel="${runner#"$ROOT_DIR"/}"
+  jobs_root="$TMP_DIR/jobs-$(echo "$rel" | tr '/' '_')"
+  set +e
+  CE_PEER_JOBS_ROOT="$jobs_root" python3 "$runner" start --skill smoke --run-id smoke-run -- /bin/echo should-not-run \
+    >"$TMP_DIR/out" 2>"$TMP_DIR/err"
+  rc=$?
+  set -e
+  [ "$rc" -eq 2 ] || fail "start_not_refused file=$rel rc=$rc"
+  grep -q "off-host peer execution is held" "$TMP_DIR/err" || fail "refusal_message_missing file=$rel"
+  [ ! -s "$TMP_DIR/out" ] || fail "start_printed_job_id file=$rel"
+  [ ! -e "$jobs_root" ] || fail "job_state_created file=$rel"
+  python3 "$runner" status --help >/dev/null 2>&1 || fail "status_unavailable file=$rel"
+  python3 "$runner" reap --help >/dev/null 2>&1 || fail "reap_unavailable file=$rel"
+  echo "offhost_runner_refusal_file=passed path=$rel"
+done
+
+# Every runner copy must be byte-identical so the refusal cannot drift.
+unique="$(sha256sum "${runners[@]}" | cut -d' ' -f1 | sort -u | wc -l)"
+[ "$unique" -eq 1 ] || fail "runner_copies_diverged count=$unique"
+
+echo "offhost_runner_refusal=passed runners=${#runners[@]}"

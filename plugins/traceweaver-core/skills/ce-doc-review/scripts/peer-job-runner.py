@@ -1053,9 +1053,18 @@ def main(argv) -> int:
         split = argv.index("--")
         argv, worker_argv = argv[:split], argv[split + 1:]
     args = build_parser().parse_args(argv)
+    # TRACEWEAVER: runner-level off-host refusal; req=REQ-TW-059; change=CHG-TW-2026-12-04-001
+    # Every packaged route that starts a peer job dispatches to an off-host or
+    # cross-vendor model. TraceWeaver holds that claim, so `start` is refused
+    # here as well as in the dispatch wrappers. status/wait/result/reap stay
+    # available so existing jobs can still be inspected and cleaned up.
+    if args.cmd == "start":
+        sys.stderr.write(
+            "peer-job-runner: TraceWeaver packaged off-host peer execution is held; "
+            "use the current session model\n"
+        )
+        return 2
     try:
-        if args.cmd == "start":
-            return cmd_start(args, worker_argv)
         if args.cmd == "status":
             return cmd_status(args)
         if args.cmd == "wait":

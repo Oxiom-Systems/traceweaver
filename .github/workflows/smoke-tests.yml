@@ -187,6 +187,9 @@ jobs:
       - name: No-publication regression smoke
         run: scripts/traceweaver-smoke-no-publication
 
+      - name: Off-host peer runner refusal smoke
+        run: scripts/traceweaver-smoke-offhost-runner-refusal
+
       - name: TraceWeaver skill-behavior regression smoke
         run: TRACEWEAVER_TW_SKILL_BEHAVIOR_RUNTIME=0 scripts/traceweaver-smoke-tw-skill-behavior
 
