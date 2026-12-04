@@ -2,7 +2,7 @@
 id: TW-PLAN-2026-12-04-EFFECTIVENESS-SE-FIDELITY-REVIEW-001
 status: revised_after_adversarial_challenge_awaiting_owner_q0_confirmation
 date: 2026-12-04
-revision: 2
+revision: 3
 authority_effect: none
 type: review plan (source evidence only; not implementation authority)
 ---
@@ -22,7 +22,7 @@ any evidence is collected.
 | **Q0 (primary)** | Is TraceWeaver worth its cost compared with (a) Compound Engineering alone and (b) Compound Engineering plus the lean `vv-evidence` skill? What would the owner lose by switching? | Keep / cut / enforce decision (section 5) |
 | Q1 | Does it do what we say, for the 10 claims that bear on Q0? | Status per claim: `PASS`, `PARTIAL`, `FAIL`, `UNVALIDATED`, `BLOCKED` |
 | Q2 | Is the systems-engineering practice right-sized for single-repo agent work? | About 12 principles, each scored *under*, *right* or *over* |
-| Q3 | What improves it? | At most 5 ranked changes, each tied to a Q1 or Q2 result |
+| Q3 | What improves it, for real systems-engineering development work at a tier the review decides? | W4: target tier, an improvement design challenged by an independent reviewer, and a piloted result |
 
 Unstated assumptions, now made explicit and open to challenge:
 
@@ -98,16 +98,26 @@ implement the candidate.
 
 ### 2.5 Mechanical baseline (local, all 49 smokes)
 
-- 36 pass and 13 fail.
-- 2 fail with exit 127 because the `codex` CLI is absent here, so they are
-  environmental.
-- `release-readiness` passes when rerun under a UTF-8 locale. Locale is a
-  confirmed cause for at least one failure.
-- Each of the remaining 10 is diagnosed in Phase B. Examples:
+- Under the default locale, 36 pass and 13 fail.
+- Rerun under a UTF-8 locale, 4 of the 13 pass:
+  - `release-readiness`
+  - `skill-execution-contract`
+  - `v060-release-integrity`
+  - `verify`
+- Of the 9 that remain:
+  - 2 need the `codex` CLI, which is absent here.
+  - 1 timed out (`semantic-html-preview`).
+  - `v060-real-product-depth` hard-codes a path on the owner's laptop
+    (`/Users/...`), so it cannot be reproduced anywhere else.
   - `systems-engineering-audit-closure` reports a missing `## Workflow`
     heading in `tw-auto/SKILL.md`, which looks like a real defect.
   - `ce-replacement-classifier` fails while loading YAML.
-- CI on `main` was green on 2026-10-23.
+  - `codex-host-registry`, `v060-lifecycle-acceptance-hub` and
+    `v060-lifecycle-html` are not yet diagnosed.
+- `smoke-verify` reports `closure=3/111`. Phase W2 must find out what this
+  closure ratio measures.
+- CI on `main` was green on 2026-10-23. CI needs locale and host setup that a
+  fresh clone does not have.
 
 ### 2.6 Systems-engineering sources available
 
@@ -128,7 +138,7 @@ implement the candidate.
   enforcement, or a separate PM system unless asked. That is a direct
   architectural contradiction with TraceWeaver.
 
-## 3. Method (three workstreams, about two days)
+## 3. Method (W1–W3 review, about two days; then W4 Fable-led improvement)
 
 Status vocabulary is borrowed from `vv-evidence`. Inspection supports only
 static claims. Behavioural claims need transcripts.
@@ -221,6 +231,61 @@ static claims. Behavioural claims need transcripts.
 4. **Out of scope.** Wholesale rows from the 15288, NASA and MIL-STD process
    lists. A missing domain counts only if a W1 or W2 result shows it causing
    harm.
+
+### W4 — Fable-led improvement for real systems-engineering work (Q3, final phase)
+
+The owner's end goal is a framework fit for real systems-engineering
+development work. The owner chose to let the review decide which tier of work
+that means. W4 runs only after the W1–W3 report and the section 5 decision
+exist. Fable leads W4.
+
+1. **Choose the target tier.** Fable gets:
+   - the W1–W3 report;
+   - the section 5 decision;
+   - the open gaps;
+   - `vv-evidence`;
+   - read access to the private source corpus.
+
+   It recommends one primary tier, with evidence for and against:
+
+   | Tier | Scope |
+   |---|---|
+   | T1 | Single-repo agentic feature work (current scope) |
+   | T2 | Multi-repo product development with real stakeholders, interfaces, releases and change control (e.g. Vestro, Air Router) |
+   | T3 | Full hardware-plus-software systems: architecture, interface control, trade studies, MOE/MOP/TPM, hazard and FMEA, integration and test |
+   | T4 | Regulated or safety-critical work, with audit-grade evidence |
+
+   The owner chooses the tier. Fable's recommendation is input, not authority.
+2. **Improvement design.** For the chosen tier, Fable uses the private corpus
+   as its reference and produces:
+   - a practice map of the systems-engineering practices that tier genuinely
+     needs, each marked *add*, *keep*, *mechanise*, *simplify* or *delete*;
+   - the minimum artefact set, meaning which files remain controlling and which
+     become derived views;
+   - which one or two gates must be mechanical, not advisory, with the cost
+     lesson from the removed 2026-07-22 PreToolUse hook addressed explicitly;
+   - how the framework scales down to small changes, so that tiering is built
+     in rather than added on;
+   - success criteria that can be measured with the W1 rubric.
+
+   **Distillation rule.** All public output is written in original
+   TraceWeaver wording, like the packaged skill references. Sources are
+   named at family level only. Nothing is copied or closely paraphrased, and
+   there are no page or source-ID references and no conformance claims.
+   Output passes the private public-promotion checklist.
+3. **Independent challenge.** A reviewer that is not Fable runs an adversarial
+   challenge of the design: a different model, or the
+   `ce-adversarial-document-reviewer` persona. The aim is to avoid a model
+   agreeing with itself. Fable answers with one revision, not an open loop.
+4. **Pilot before adoption.**
+   - Apply the design to one real project of the chosen tier for one bounded
+     change, for example Air Router for T2.
+   - Re-run the W1 rubric against that project's baseline.
+   - Adopt the design only if it meets its own pre-registered success
+     criteria.
+5. **Route into the baseline.** The design and pilot results go to
+   `tw-requirements-review` as candidate requirements and changes. Nothing
+   becomes authority until the owner accepts it.
 
 ## 4. Deliverable
 
