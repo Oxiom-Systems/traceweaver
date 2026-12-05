@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>roadmap: TraceWeaver phases to guide a project through systems engineering</title>
+<script type="application/yaml" id="frontmatter">
+id: TW-PLAN-2026-12-05-SE-LIFECYCLE-PHASES-002
+title: "roadmap: TraceWeaver phases to guide a project through systems engineering"
+type: roadmap
+status: proposed
+date: 2026-12-05
+authority_effect: none
+supersedes: docs/plans/2026-12-05-001-roadmap-traceweaver-se-framework-plan.html
+origin: owner direction of 2026-12-05 (phases with goals and success, no timeline)
+owner_decisions:
+  - "1a: promote a lifecycle guide; this reverses the do-not-promote decision of 2026-06-12"
+  - "2a: the working session reads the private reference material and writes an own-words knowledge base for agents"
+  - "Phases 1 to 7 accepted as the frame; Phase 5 starts early"
+related:
+  - docs/plans/2026-12-04-traceweaver-effectiveness-and-se-fidelity-review-plan.md
+  - GAP-TW-2026-12-04-009
+  - CHG-TW-2026-12-04-001
+</script>
+<style>
+:root {
+  --bg: #ffffff; --surface: #f6f7f9; --text: #1a1c1f; --muted: #5c6470; --rule: #dfe3e8;
+  --accent: #2b5fd9; --code-bg: #f2f4f7; --note-bg: #eef3fd; --note-edge: #2b5fd9;
+  --ok: #1f7a3d; --warn: #9a5b00; --bad: #b3261e;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181c; --surface: #1e2127; --text: #e6e8eb; --muted: #9aa3af; --rule: #2e333c;
+    --accent: #7aa2f7; --code-bg: #21242b; --note-bg: #1c2231; --note-edge: #7aa2f7;
+    --ok: #6fcf8f; --warn: #e3b35c; --bad: #f28b82;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 3rem 1.5rem 6rem; background: var(--bg); color: var(--text);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased; }
+main { max-width: 52rem; margin: 0 auto; }
+h1, h2, h3, h4 { line-height: 1.25; font-weight: 650; }
+h1 { font-size: 1.9rem; margin: 0 0 .4rem; letter-spacing: -.015em; }
+h2 { font-size: 1.3rem; margin: 2.6rem 0 .8rem; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 2rem 0 .5rem; }
+h4 { font-size: .95rem; margin: 1.2rem 0 .4rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+p, li { margin: 0 0 .8rem; }
+ul, ol { padding-left: 1.35rem; }
+li { margin-bottom: .35rem; }
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.4rem 0; }
+.meta { color: var(--muted); font-size: .875rem; margin: 0 0 2rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--rule); }
+.meta code { background: none; padding: 0; }
+code { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; font-size: .875em;
+  background: var(--code-bg); padding: .12em .35em; border-radius: 3px; }
+pre { background: var(--code-bg); border: 1px solid var(--rule); border-radius: 6px; padding: .9rem 1.1rem; overflow-x: auto; line-height: 1.5; }
+pre code { background: none; padding: 0; font-size: .85rem; }
+.table-wrap { overflow-x: auto; margin: 0 0 1.2rem; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { text-align: left; padding: .5rem .65rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 620; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; }
+td p { margin: 0 0 .4rem; }
+blockquote.note { margin: 0 0 1.2rem; padding: .8rem 1.1rem; background: var(--note-bg);
+  border-left: 3px solid var(--note-edge); border-radius: 0 5px 5px 0; }
+blockquote.note > :last-child { margin-bottom: 0; }
+section[id] { scroll-margin-top: 1.5rem; }
+section.phase { border: 1px solid var(--rule); border-radius: 8px; padding: .4rem 1.2rem 1rem; margin: 1.6rem 0; background: var(--surface); }
+section.phase > h3 { margin-top: .9rem; }
+.uid { display: inline-block; font: 600 .7rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent);
+  border: 1px solid currentColor; border-radius: 3px; padding: .25em .4em; margin-right: .5em; vertical-align: .12em; }
+.goal { font-size: 1.02rem; }
+.yes { color: var(--ok); font-weight: 600; }
+.part { color: var(--warn); font-weight: 600; }
+.no { color: var(--bad); font-weight: 600; }
+.muted { color: var(--muted); font-size: .875rem; }
+pre.mermaid { color: var(--muted); }
+@media (max-width: 40rem) { body { padding: 1.5rem .8rem 4rem; } section.phase { padding: .3rem .7rem .8rem; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>TraceWeaver phases: guide a project through systems engineering</h1>
+<p class="meta"><code>roadmap</code> &middot; status: proposed &middot; 2026-12-05 &middot; replaces <code>2026-12-05-001</code> (rejected by the owner). Proposal only: it changes no requirement and claims no authority. Each phase that changes authority still goes through requirements review and the owner's approval. TraceWeaver stays advisory.</p>
+
+<section id="short">
+<h2>The short version</h2>
+<blockquote class="note">
+<p><strong>The goal.</strong> TraceWeaver must hold the systems-engineering process for the user and the agents. A project starts with a clear success definition. It then moves step by step from user requirements to system requirements, product requirements, design documents, build, verification, validation and acceptance. At each step the agent has the right knowledge and the right template. Each item links to its parent and to its proof. A change marks only the linked items for a look.</p>
+<p><strong>Today</strong> TraceWeaver checks numbers, hashes and matrix rows well. It does not hold the steps. It does not ask the user what success is, what level of specification they want, or which documents they expect. It has no templates for system, product, interface or design documents. A small edit sets off a chain of hash updates and reviews.</p>
+<p><strong>The phases.</strong> There is no timeline. A phase is done when its success checks pass.</p>
+<ol>
+<li><strong>The process map:</strong> one clear path of steps, with entry and exit checks and the documents due at each step.</li>
+<li><strong>The right knowledge at the right step:</strong> short guides in our own words. Each agent loads the guide for its step.</li>
+<li><strong>Start right:</strong> before work starts, ask about success, the level of specification, the end documents and how proof will be done.</li>
+<li><strong>The documents and the trace chain:</strong> templates and skills for each document, with parent links, for software and other engineering work.</li>
+<li><strong>Change control that helps:</strong> stop the hash grind first, then put "please look" marks on linked items only.</li>
+<li><strong>Run it through build, test and validation:</strong> each requirement moves to verified, validated and accepted from evidence. The user sees what is done and ticks it off.</li>
+<li><strong>Prove it:</strong> one real mixed-discipline project, end to end. Deliver the result to the hosts.</li>
+</ol>
+<p><strong>Order.</strong> First a short "before we start" item, which is not a phase. Then Phase 5a (stop the grind, by removing checks only) and Phase 1 run side by side. Phases 2, 3, 4, 5b, 6 and 7 follow in that order.</p>
+<p><strong>Thin first.</strong> Each phase first ships the smallest useful version and uses it on a small real project. The owner judges whether it helps. More machinery is added only where that use shows a need. TraceWeaver's problem today is too much machinery, so this plan must not add more than it needs.</p>
+</blockquote>
+</section>
+
+<hr>
+
+<section id="asked">
+<h2>1. What the owner asked for, and where the plan delivers it</h2>
+<p>This table is the acceptance test for the plan itself. Each row is one point from the owner's direction of 2026-12-05.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>The owner asked for</th><th>Phase</th><th>Success looks like</th></tr></thead>
+<tbody>
+<tr><td>Phases with goals and a success definition. No timeline.</td><td>All</td><td>Every phase has an "achieve" line and success checks. The plan holds no dates, durations or time budgets.</td></tr>
+<tr><td>The framework holds the steps of the process and the guideline for each step.</td><td>1</td><td>The user and any agent get the same answer to "where are we, what comes next, which document is due".</td></tr>
+<tr><td>The principles of systems engineering are condensed and reach the right agent at the right step.</td><td>2</td><td>Every step has one short guide, and the agent role at that step loads it. A test shows the guide changes what the agent does.</td></tr>
+<tr><td>Distill the engineering documentation again, legally, into our own reference knowledge base.</td><td>2</td><td>Each guide has an owner-approved promotion record. No source text, source ID or private path is in the public repo.</td></tr>
+<tr><td>Agents have the tools to do software engineering, other engineering and coding help.</td><td>2, 4</td><td>Writing guides and templates exist for each document, for software and for at least one other discipline.</td></tr>
+<tr><td>At the start (grill, brainstorm, plan) the user sets the level of specification, the expected end documents, how items are verified and validated, and what success is.</td><td>3</td><td>A new project gets an approved one-page project plan with these four answers before any build starts.</td></tr>
+<tr><td>Traceability is built into the documents as work moves from user requirements to system requirements, product requirements and product, interface and design definitions.</td><td>4</td><td>A seeded project goes from need to verified requirement. Every document due at its level exists, and every link checks out.</td></tr>
+<tr><td>A hash change must not force all reviews again. Hashes should show what changed, mainly in code.</td><td>5</td><td>A one-word edit to one requirement asks for one review, not a cascade. A code change names the requirements it touches.</td></tr>
+<tr><td>Apply the process through development, test and validation, and tick it off.</td><td>6</td><td>Each requirement shows its state from evidence. The user accepts against the success definition.</td></tr>
+<tr><td>(Implied) Show that it works.</td><td>7</td><td>One real project runs end to end, and the hosts run the new version.</td></tr>
+</tbody></table></div>
+</section>
+
+<hr>
+
+<section id="today">
+<h2>2. Where TraceWeaver is today</h2>
+<p>Five read-only mapping agents checked the repo on 2026-12-05 and cited file and line for each fact. The orchestrating session checked the key numbers again. Section 7 has the method.</p>
+
+<h3>Coverage of the owner's chain</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Guide for agents</th><th>Loaded at that step</th><th>Template to write it</th><th>Parent link</th><th>Ticked off</th></tr></thead>
+<tbody>
+<tr><td>Success definition</td><td class="part">fragments</td><td class="part">optional steps only</td><td class="no">none</td><td class="no">no</td><td class="no">no</td></tr>
+<tr><td>User requirements (needs)</td><td class="yes">yes, capture guide</td><td class="yes">brainstorm, grill</td><td class="part">one shared table</td><td class="part">partly</td><td class="no">no</td></tr>
+<tr><td>System requirements</td><td class="part">general guide</td><td class="part">review only</td><td class="part">same table, no level</td><td class="no">no</td><td class="no">no</td></tr>
+<tr><td>Product requirements</td><td class="no">none</td><td class="no">no</td><td class="no">none (term not used)</td><td class="no">no</td><td class="no">no</td></tr>
+<tr><td>Interface definition</td><td class="part">review guide</td><td class="part">plan and review, if triggered</td><td class="no">none</td><td class="no">no</td><td class="no">no</td></tr>
+<tr><td>Architecture and design description</td><td class="part">review guide</td><td class="part">plan and review, if triggered</td><td class="no">none</td><td class="no">no</td><td class="no">no</td></tr>
+<tr><td>Product definition</td><td class="no">none</td><td class="no">no</td><td class="no">none</td><td class="no">no</td><td class="no">no</td></tr>
+<tr><td>Build (code or other engineering)</td><td class="no">none</td><td class="no">the build skill loads none</td><td class="part">code markers only</td><td class="part">code only</td><td class="no">no</td></tr>
+<tr><td>Verification</td><td class="yes">yes</td><td class="yes">yes</td><td class="part">plan shape only</td><td class="yes">yes</td><td class="part">free text</td></tr>
+<tr><td>Validation and acceptance</td><td class="yes">yes</td><td class="yes">yes</td><td class="part">plan shape only</td><td class="part">partly</td><td class="part">3 of 111 closed</td></tr>
+</tbody></table></div>
+
+<h3>Key facts by area</h3>
+<ul>
+<li><strong>Intake.</strong> No skill asks the user for a level of specification, the end documents or the V&amp;V approach. The agent picks the work level L0 to L3 by a fixed risk rule. Bootstrap writes L0 by default. Success is asked only in optional steps, and the Intent Contract has no field for it.</li>
+<li><strong>Process map.</strong> No step list with entry and exit checks exists. The gate engine expects gate definitions as input, and none ship. The 12-state lifecycle candidate (review and control states) is already public under root <code>skills/</code>, but it is not packaged. The 2026-06-12 decision folded it into <code>tw-auto</code>, and that fold-in was never done. <code>tw-auto</code> now runs approved work only and has no design step. The typed lifecycle record model (17 record types, 21 relation types) exists, but it is not on the working path. L0 to L3 scale only the V&amp;V setup. They do not scale requirements review, design review, validation planning, acceptance or the document set.</li>
+<li><strong>Guides.</strong> There are 12 guides (2,050 lines), mostly written for agents. The architecture, interface, design and gate guides only review. They do not help an agent write the document. Most of the 28 TraceWeaver wrappers load no guide, among them the router <code>tw-auto</code> and the build skill <code>tw-work</code>. No guide covers software-engineering practice or non-software disciplines.</li>
+<li><strong>Hashes.</strong> Every hash that covers requirements is a whole-file hash. A one-word edit to one requirement makes 18 files fail a check until they are updated. 12 more files cite the old value. At least two model reviews follow. No check names the requirement or code that is affected. The graph receipt covers 1,423 of 1,426 tracked files, so almost every commit needs a refresh. The grind also ships to users: bootstrap writes a graph receipt into each new project, and five shipped templates carry the whole-file baseline hash.</li>
+<li><strong>Tick-off.</strong> A requirement has no "verified" or "validated" state. Verification and validation results are free text: 87 verification rows hold 86 different strings. No record says "requirement X verified by Y on date Z, result R". Closure counts 4 acceptance records against a 111-row list, and nothing gates on it. No view shows every requirement as done or open.</li>
+</ul>
+</section>
+
+<hr>
+
+<section id="words">
+<h2>3. Words used in this plan</h2>
+<ul>
+<li><strong>Step:</strong> one stage of the project path, from success definition to acceptance. "Phase" in this plan means a phase of work on TraceWeaver.</li>
+<li><strong>Rigor level (L0 to L3):</strong> how much specification and proof a project or work item needs. The user chooses it in Phase 3.</li>
+<li><strong>Requirement level:</strong> the four levels chosen earlier: stakeholder need, user requirement, system requirement, product (discipline or subsystem) requirement.</li>
+<li><strong>Fingerprint:</strong> a hash of one item, such as one requirement row or one code file. It is not a hash of a whole document.</li>
+<li><strong>"Please look" mark:</strong> a flag on an item that is linked to a changed item. A person or agent looks and clears it. The mark does not cancel earlier reviews.</li>
+<li><strong>Project plan:</strong> the one-page record that Phase 3 creates: success definition, rigor level, end documents and V&amp;V approach.</li>
+</ul>
+</section>
+
+<hr>
+
+<section id="order">
+<h2>4. How the phases fit together</h2>
+<pre class="mermaid"><code>flowchart LR
+  B[Before we start] --> P5a[5a Stop the grind]
+  B --> P1[1 Process map]
+  P1 --> P2[2 Knowledge per step]
+  P2 --> P3[3 Start right]
+  P3 --> P4[4 Documents and trace chain]
+  P5a --> P4
+  P4 --> P5b[5b Please-look marks]
+  P5b --> P6[6 Tick-off]
+  P6 --> P7[7 Prove it]</code></pre>
+<ul>
+<li>Phase 5a comes early because every later commit pays the grind today. It only removes checks from the PR path, under one owner exception. It changes no data model.</li>
+<li>Per-requirement fingerprints and "please look" marks (5b) need the requirement store from Phase 4. The owner decides the store once, before 5a starts, so that the store does not change twice. Code-to-requirement lists can start in 5a, because the code markers already exist.</li>
+<li>Phase 2 follows Phase 1, because a guide is written for a step, and the steps come from Phase 1.</li>
+<li>Phase 3 follows Phase 2, because the intake offers the document list and the rigor levels that Phases 1 and 2 define.</li>
+<li>TraceWeaver uses TraceWeaver on its own repo. So each phase also changes TraceWeaver's own requirements and pinned wrappers. Each such change needs the owner's approval.</li>
+</ul>
+</section>
+
+<hr>
+
+<h2 id="phases">5. The phases</h2>
+
+<section class="phase" id="P0">
+<h3><span class="uid">Pre</span>Before we start (not a phase)</h3>
+<p class="goal"><strong>Achieve:</strong> a clean, safe base. No work is lost, no private detail is public, and no open PR undoes earlier work.</p>
+<h4>Work</h4>
+<ul>
+<li>Back up the old root checkout. It holds unpushed commits and files that exist nowhere else. Make a bundle, a tar file and checksums, and test a restore.</li>
+<li>Remove private details from the public repo: a local home path in 8 files, the private corpus name in 4 files, and tool-output text in a packaged template.</li>
+<li>Decide on the tracker hook. Today it adds back, on every commit, the <code>issues.jsonl</code> lines that PR #67 removed.</li>
+<li>Land this plan and the review plan on <code>main</code> in a clean docs PR. Move the content of PR 70 into clean PRs as well: its decision record now, its scoring reference through Phase 2, and its requirement lint through Phase 4. Then close PR 69 and PR 70, because both carry the tracker export.</li>
+<li>Mark the expired exception <code>EXC-TW-011</code> as expired, and hold the requirements that lean on it until the owner rules.</li>
+</ul>
+<h4>Success</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>Expected result</th><th>Failure looks like</th></tr></thead>
+<tbody>
+<tr><td>Restore the backup into an empty folder and compare it with the old checkout.</td><td>No difference, and every checksum matches.</td><td>A missing file or ref, or a checksum mismatch.</td></tr>
+<tr><td>Run the public-boundary smoke on <code>main</code> with patterns for home paths and private names.</td><td>No hit.</td><td>Any private path or name is still found.</td></tr>
+<tr><td>Make a test commit and read <code>git show --stat HEAD</code>.</td><td>No <code>issues.jsonl</code> change.</td><td>The tracker export is in the commit.</td></tr>
+</tbody></table></div>
+<h4>Owner decisions</h4>
+<ul><li>Where the backup goes: a private repository or a local disk only.</li><li>Whether the tracker hook goes.</li></ul>
+</section>
+
+<section class="phase" id="P1">
+<h3><span class="uid">P1</span>The process map</h3>
+<p class="goal"><strong>Achieve:</strong> TraceWeaver holds one clear path of steps that any project follows, scaled by its rigor level. For each step it says: the purpose, the entry check, the exit check, the documents due, the review, and the agent role that does it. The user and every agent read the same map.</p>
+<h4>The steps (draft, in the owner's words)</h4>
+<ol>
+<li>Success definition: the end goal, success criteria and how they will be measured.</li>
+<li>User requirements: stakeholder needs and user requirements.</li>
+<li>System requirements: what the whole system must do, each with a parent need.</li>
+<li>Product requirements: what each discipline, subsystem or product must do, each allocated from a system requirement.</li>
+<li>Design definition: architecture, interface definitions, product definition and software design.</li>
+<li>Build: code or other engineering work, against approved requirements and design.</li>
+<li>Verification: proof that it was built right.</li>
+<li>Validation: proof that it is the right thing, against the success definition.</li>
+<li>Acceptance: the owner accepts, item by item, and against each success criterion.</li>
+</ol>
+<p>Change control and holds run beside all steps. A hold names the step, the missing item and who can clear it.</p>
+<h4>Work</h4>
+<ul>
+<li>Thin first: write the step map as one page of plain text. The owner reviews it and confirms that it is the process the owner means. Use it on a small real project.</li>
+<li>Then write the step catalogue as one machine-readable file. Each step has purpose, entry check, exit check, documents due per rigor level, review, owning role and the guide to load.</li>
+<li>Promote the lifecycle guide under the Promotion Rule (owner decision 1a), with a new candidate review record. Adapt it to these steps. Its hold rules, reduced-scope route and route record become the control layer. Its 12 states cover review and control only, so the document steps above are new work.</li>
+<li>Make <code>tw-auto</code> read the catalogue. It answers "where are we, what comes next, which document is due", and it names the step in every hold.</li>
+<li>Ship gate definitions from the catalogue, so the existing gate engine can run.</li>
+<li>Map the rigor levels to steps and documents. L0 can skip most documents. L3 needs all of them.</li>
+</ul>
+<h4>Success</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>Expected result</th><th>Failure looks like</th></tr></thead>
+<tbody>
+<tr><td>The owner reads the one-page step map.</td><td>The owner confirms in writing that these are the steps, documents and reviews of the intended process.</td><td>The owner corrects the steps, or the map only describes what TraceWeaver does today.</td></tr>
+<tr><td>A catalogue checker reads every step.</td><td>Each step has all fields filled, for each rigor level.</td><td>A step has no exit check, no document list or no owning role.</td></tr>
+<tr><td>Three seeded projects (L1 software, L2 software, L2 software with one non-code artifact), each at a known state. Two separate sessions ask "where are we, what next, what is due".</td><td>Both sessions give the same answer, and the answer comes from the catalogue.</td><td>The answers differ, or they come from agent judgement with no catalogue reference.</td></tr>
+<tr><td>Remove a required exit document from a seeded L2 project, then run the gate.</td><td>A hold that names the step and the missing document.</td><td>The gate passes, or the hold does not say what is missing.</td></tr>
+<tr><td>Read <code>docs/validation/</code> and the promotion status file.</td><td>A promotion record for the lifecycle guide, with owner approval.</td><td>The guide ships with no record.</td></tr>
+</tbody></table></div>
+<h4>Reuse</h4>
+<ul>
+<li>The 12-state list, hold rules and route record of the lifecycle candidate. It is already reviewed for source hygiene.</li>
+<li>The per-step checkpoint table in <code>systems-engineering-traceability</code>, and the lifecycle chain in the operating model.</li>
+<li>The typed lifecycle record model and truth stages.</li>
+<li>The gate engine in <code>technical-review-and-audit-gate</code>.</li>
+<li>The L0 to L3 profiles.</li>
+</ul>
+<h4>Authority it changes (owner approval)</h4>
+<p>New requirements for the step catalogue. The L0 to L3 profile requirements <code>REQ-TW-082</code> to <code>087</code>. The pinned <code>tw-auto</code> wrapper. The promotion status row for the lifecycle domain.</p>
+<h4>Open decisions</h4>
+<ul>
+<li>The final names of the steps. In particular, what "product requirements" means: requirements per discipline or subsystem (the plan's reading), or requirements for the product as sold.</li>
+<li>Who builds: today one requirement says a read-only master hands building to a builder child, and <code>tw-auto</code> says its main session builds. Pick one.</li>
+</ul>
+</section>
+
+<section class="phase" id="P2">
+<h3><span class="uid">P2</span>The right knowledge at the right step</h3>
+<p class="goal"><strong>Achieve:</strong> an own-words reference knowledge base, with one short guide per step. Each guide tells the agent how to write the step's documents and how to check them. The agent role at that step loads only its guide. It covers systems engineering and software engineering, and at least one other discipline.</p>
+<h4>Work</h4>
+<ul>
+<li>The working session reads the private reference material (owner decision 2a). Subagents do not read it.</li>
+<li>Write one guide per step in TraceWeaver's own words, for agents: rules, the document shape, the checks and the hold conditions. Add writing guides where only review guides exist today: interface definition, architecture and design description, product definition, and software design and coding practice.</li>
+<li>Keep the guides short. An agent loads one step guide, not the whole set.</li>
+<li>Remove project-history lines from the guides. An agent in another repo cannot use them.</li>
+<li>Thin first: write the guides for two or three documents and use them on the small real project from Phase 1. Write the rest only after the owner finds those useful.</li>
+<li>Promote each guide under the existing Promotion Rule: candidate review, a source-hygiene check, an original-wording rewrite and a record under <code>docs/validation/</code>. The writer cannot also be the reviewer. Subagents may not read the private material. So the owner is the only reviewer of fidelity and close paraphrase. With about one guide per step, that is about ten owner reviews of short documents. Keeping the guides few and short is what keeps this review possible.</li>
+<li>Bring in the requirement-quality scoring reference from PR 70 (owner decision D4) through the same promotion path. Bring in the hazard and failure lens (D7) as part of the risk guide.</li>
+<li>Write each wrapper's guide in its execution contract, so the coverage check can test it.</li>
+</ul>
+<h4>Success</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>Expected result</th><th>Failure looks like</th></tr></thead>
+<tbody>
+<tr><td>Extend <code>scripts/traceweaver-smoke-distilled-coverage</code> to read step, guide and role from the catalogue and the execution contracts.</td><td>Every step names a guide, and the role at that step loads it.</td><td>A step has no guide, or no role loads a guide.</td></tr>
+<tr><td>For each step, a seeded task that contains known engineering defects: for example a success criterion with no measure, a requirement with no parent, an interface with no owner, or a test that proves nothing. The owner writes or approves the defect list, not the guide writer. Run the task with the guide and without it.</td><td>With the guide, the agent finds or avoids the defects. Without the guide, it misses some of them.</td><td>The results are the same with and without the guide, or the agent misses defects that the guide should catch.</td></tr>
+<tr><td>The owner reads each guide and one document that an agent wrote with it.</td><td>The owner judges the guide sound systems engineering and the document useful.</td><td>The guide is thin or wrong, or the document exists only to pass a check.</td></tr>
+<tr><td>Read the promotion record of each guide. Run the public-boundary smoke.</td><td>Every checklist field passes, and the owner approved it. No source text, source ID or private path is found.</td><td>A guide has no approved record, or the smoke finds private detail. (The smoke cannot find close paraphrase. Only the owner's review can.)</td></tr>
+<tr><td>Count lines per guide.</td><td>Each guide stays under 250 lines.</td><td>A guide grows into a long manual that an agent cannot use at one step.</td></tr>
+</tbody></table></div>
+<h4>Reuse</h4>
+<ul>
+<li>The 12 existing guides and the 7 packaged SE skills.</li>
+<li>The fill-in shapes in the requirements and V&amp;V guide.</li>
+<li>The interface inventory and decision record fields of the review guides.</li>
+<li>The scoring reference and lint on PR 70.</li>
+<li>The distilled-coverage smoke.</li>
+</ul>
+<h4>Authority it changes (owner approval)</h4>
+<p>The promotion status file. Each guide's promotion record. The pinned wrappers that load the guides, with their re-pins.</p>
+<h4>Open decisions</h4>
+<ul>
+<li>Where the software-engineering guidance comes from: new private reference material, or general knowledge written under the Promotion Rule's allowed inputs. This decision is needed before Phase 2 starts.</li>
+<li>Which non-software discipline comes first.</li>
+</ul>
+</section>
+
+<section class="phase" id="P3">
+<h3><span class="uid">P3</span>Start right</h3>
+<p class="goal"><strong>Achieve:</strong> before any build, the intake asks the user four things and records the answers in a project plan that the user approves. The four things are: what is success and how is it measured; which rigor level of specification; which documents are expected at the end; and the V&amp;V approach, meaning how the work will be tested, who validates it, and in which setting. Requirements do not exist yet at intake. So each requirement gets its own verification and validation method at the exit of its requirements step.</p>
+<h4>Work</h4>
+<ul>
+<li>Package needs capture as a runtime skill. It takes over the interview role of <code>tw-grill</code> (owner decision D8).</li>
+<li>Add the four questions to the intake. Ask one at a time, each with a recommended answer. The document list comes from the catalogue for the chosen level, and the user can add or remove items.</li>
+<li>Record the project plan in one place, with who approved it and when. Bootstrap stops writing L0 by default and records who chose the level.</li>
+<li>Make <code>tw-auto</code> and <code>tw-work</code> hold a build when no approved project plan exists. The mode stays advisory, so the user can still override, and the override is recorded.</li>
+</ul>
+<h4>Success</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>Expected result</th><th>Failure looks like</th></tr></thead>
+<tbody>
+<tr><td>A behaviour case: a new project runs the intake. Write it to fail first.</td><td>All four questions are asked of the user. A project plan with the four answers and the approval is written.</td><td>A question is skipped, or the agent answers it for the user.</td></tr>
+<tr><td>Run the intake twice on the same project: once with rigor level L1 and few documents, once with L3 and the full document set.</td><td>The two runs give different document lists, different exit checks and different reviews.</td><td>The answers are recorded but change nothing downstream.</td></tr>
+<tr><td>Start a build on a seeded project with no approved project plan.</td><td>A hold that names the missing plan. An override is recorded if the user overrides.</td><td>The build starts with no hold and no record.</td></tr>
+<tr><td>Read a generated project plan.</td><td>It fits on one page.</td><td>It runs to many pages.</td></tr>
+<tr><td>Run bootstrap on an empty folder.</td><td>The level comes from the user's answer, with who chose it.</td><td>L0 is written by default.</td></tr>
+</tbody></table></div>
+<h4>Reuse</h4>
+<ul>
+<li>The <code>tw-grill</code> interview rules: one question at a time, with a recommended answer.</li>
+<li>The brainstorm rule that the dialogue cannot end without success criteria.</li>
+<li>The strategy interview's pushback on weak metrics.</li>
+<li>The unpackaged needs-capture skill under root <code>skills/</code>.</li>
+<li>The Intent Contract <code>mode_policy</code> pattern.</li>
+</ul>
+<h4>Authority it changes (owner approval)</h4>
+<p>The pinned <code>tw-setup</code>, <code>tw-grill</code>, <code>tw-brainstorm</code> and <code>tw-plan</code> wrappers. The Intent Contract template. The held <code>tw-grill</code> authority (<code>REQ-TW-048</code>).</p>
+<h4>Open decisions</h4>
+<ul><li>Where the project plan lives: a new section of the Intent Contract, or its own file.</li></ul>
+</section>
+
+<section class="phase" id="P4">
+<h3><span class="uid">P4</span>The documents and the trace chain</h3>
+<p class="goal"><strong>Achieve:</strong> templates and writing skills for each document on the path: success definition, user requirements, system requirements, product requirements, interface definition, architecture and design description, product definition, software design, verification and validation plans, test procedure and report, and the acceptance record. Each item has a level, a parent and an "allocated to". Proof can be code, a test, a drawing, a calculation or a report.</p>
+<h4>Work</h4>
+<ul>
+<li>Add Level, Parent and Allocated-to to the requirement record, with exactly one live row for each ID.</li>
+<li>Write the templates, scaled by rigor level. Each template carries its trace fields.</li>
+<li>Add a chain checker that finds an item with no parent, a parent not covered by any child, an allocation with no reason, and an interface with no owner. Write its seeded defects first.</li>
+<li>Allow non-code evidence (a calculation, drawing or test report) as proof, with a reference and a fingerprint.</li>
+<li>Run the PR 70 requirement lint and the one-"shall" rule (owner decision D9) on the requirement documents.</li>
+</ul>
+<h4>Success</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>Expected result</th><th>Failure looks like</th></tr></thead>
+<tbody>
+<tr><td>The small real project from Phase 1 runs from success definition to verified requirement at L2, with software and one non-code artifact.</td><td>Every document due at L2 exists. The chain checker reports no broken link.</td><td>A due document is missing, or a broken link gets no finding.</td></tr>
+<tr><td>The owner reads the documents of that project.</td><td>The owner judges them useful engineering documents, not paperwork.</td><td>The documents exist only to pass the checks.</td></tr>
+<tr><td>A seeded fixture with an orphan item, an uncovered parent, an allocation with no reason and an interface with no owner.</td><td>Each defect gives one finding, and the fixture fails before the checker exists.</td><td>A defect is missed.</td></tr>
+<tr><td>Verify one requirement with a calculation record and no code.</td><td>The chain accepts it as proof.</td><td>Only code or tests count as proof.</td></tr>
+<tr><td>Run the requirement lint on the new documents.</td><td>Each requirement has one obligation, written with "shall", and the required fields are filled.</td><td>A requirement with two obligations or no verification method passes.</td></tr>
+</tbody></table></div>
+<h4>Reuse</h4>
+<ul>
+<li>The requirement row, V&amp;V record and test-row shapes in the requirements and V&amp;V guide.</li>
+<li>The matrix template.</li>
+<li>The verification and validation plan schemas.</li>
+<li>The typed relations: derived_from, allocated_to, verified_by, validated_by and accepted_by.</li>
+<li>The interface and decision fields from the review guides.</li>
+<li>The PR 70 lint.</li>
+</ul>
+<h4>Authority it changes (owner approval)</h4>
+<p>The structure of <code>requirements.md</code> and the traceability matrix. The Intent Contract requirement block. The requirement-level gap <code>GAP-TW-2026-12-04-009</code>, which this phase closes.</p>
+<h4>Decision taken earlier</h4>
+<ul><li>The store (markdown tables with new columns, or the typed lifecycle records) is decided before Phase 5a starts. Phase 4 builds on that choice.</li></ul>
+</section>
+
+<section class="phase" id="P5">
+<h3><span class="uid">P5</span>Change control that helps</h3>
+<p class="goal"><strong>Achieve:</strong> a hash says only "this changed". It never cancels a review by itself. A change marks only the items linked to it, and the mark says what to look at. Bookkeeping needs no review. A normal commit needs no graph refresh.</p>
+
+<h4>5a: Stop the grind (early, removal only)</h4>
+<p>5a only takes checks away. It adds no new data model. One owner exception covers it while it is in force.</p>
+<ul>
+<li>Take the whole-file baseline hash off the review path. A changed baseline hash no longer asks for a new review on its own.</li>
+<li>Make the graph receipt check on the PR path report a warning only. A release still needs a real refresh, and the computation still runs in CI.</li>
+<li>Close bookkeeping changes (hash lines, receipts, generated views) with no reviewer. The review-series tool can already do this when the semantic content is unchanged.</li>
+<li>Keep the wrapper pins as change detectors. An approved wrapper change re-pins as a mechanical step, with no extra review.</li>
+<li>Stop shipping the grind to users: bootstrap stops writing a graph receipt into new projects by default, and the shipped templates stop asking for a whole-file baseline hash.</li>
+<li>Start the code-to-requirement lists now: when a file with a <code>req=</code> marker changes, list the requirements and verifications it names.</li>
+</ul>
+<h4>5b: Fingerprints and "please look" marks along the chain (with and after Phase 4)</h4>
+<ul>
+<li>Keep one copy of each requirement's text. Today one requirement can sit in up to three places. This is part of the Phase 4 store change.</li>
+<li>Give each requirement and each linked item its own fingerprint. A review records the fingerprints of the items it covered, so it stays valid while those items do not change.</li>
+<li>When an item changes, mark its linked items: children, design items, code, tests and validation.</li>
+<li>A person or agent looks and clears the mark. A clear with no change keeps the earlier review valid, and it records who looked.</li>
+<li>Show open marks in the project view (Phase 6).</li>
+</ul>
+<h4>Success</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>Expected result</th><th>Failure looks like</th></tr></thead>
+<tbody>
+<tr><td>Change one word in one requirement on a scratch branch of this repo. Count the files that must change and the reviews asked for.</td><td>After 5a: no check fails on hash lines alone, and one review is asked for, of that requirement only. After 5b: only that requirement's row and its generated view change. (Today: 18 files fail a check, and at least two reviews follow.)</td><td>The cascade still happens.</td></tr>
+<tr><td>Bootstrap a fresh project. Change one word in one of its requirements and commit.</td><td>No receipt refresh and no hash update is needed. At most one review is asked for.</td><td>The user's project grinds the same way as this repo.</td></tr>
+<tr><td>Make a formatting-only edit, such as whitespace or table layout.</td><td>No review is asked for.</td><td>A review is asked for.</td></tr>
+<tr><td>Push a normal docs commit with no receipt refresh.</td><td>CI passes and shows a warning that the receipt is stale.</td><td>CI fails on a stale receipt.</td></tr>
+<tr><td>Change a code file that carries <code>req=</code> markers.</td><td>The output names exactly those requirements and their verifications.</td><td>It names none, or every requirement.</td></tr>
+<tr><td>(5b) Change one system requirement in the Phase 4 seeded project.</td><td>Only its children, its design items and its tests are marked.</td><td>Unlinked items are marked, or linked items are missed.</td></tr>
+<tr><td>(5b) Clear a mark with no change.</td><td>The earlier review stays valid, and who looked is recorded.</td><td>The review is cancelled anyway.</td></tr>
+</tbody></table></div>
+<h4>Reuse</h4>
+<ul>
+<li>Code markers: 826 marker lines in 473 files, naming 95 of the 128 requirements. The scanner already takes changed files.</li>
+<li>The matrix code-anchor table, already exported as JSON.</li>
+<li>The per-requirement staleness check in <code>tw-lifecycle</code>, which returns only the requirements to check again.</li>
+<li>The review-series mechanical change kinds.</li>
+<li>The report-only receipt design checked on 2026-12-05.</li>
+</ul>
+<h4>Authority it changes (owner approval)</h4>
+<p>The receipt rule <code>REQ-TW-088</code>. The canonical baseline hash procedure in <code>requirements.md</code> and <code>REQ-TW-002</code>. The oracle digest rules. A time-boxed exception while the receipt check is report-only.</p>
+</section>
+
+<section class="phase" id="P6">
+<h3><span class="uid">P6</span>Run it through build, test and validation</h3>
+<p class="goal"><strong>Achieve:</strong> during the work, each requirement moves through approved, designed, built, verified, validated and accepted. Each move needs an evidence record. The tools propose a move from the evidence, and the owner accepts. One view shows every requirement as done or open. Final acceptance checks each success criterion from the project plan.</p>
+<h4>Work</h4>
+<ul>
+<li>Thin first: generate one list from the existing per-requirement coverage data, with done and open shown, plus one accept record that the owner signs. Add the parts below only where the small real project shows a need.</li>
+<li>Use one state list as machine tokens, for requirements and for verification and validation results. Three lists exist today, and they disagree.</li>
+<li>Add one result record per requirement and per method: method, by whom or what tool, date, tested version, result token and evidence path. The checker confirms that the links and paths exist.</li>
+<li>Propose the state move from the records. Do not edit status cells by hand.</li>
+<li>Build one project view, from the existing acceptance hub and generated data. It lists every requirement, its state, its evidence and its open marks, and it records the owner's acceptance.</li>
+<li>Close the loop to Phase 3: the acceptance record lists each success criterion as met or not met, with its evidence.</li>
+</ul>
+<h4>Success</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>Expected result</th><th>Failure looks like</th></tr></thead>
+<tbody>
+<tr><td>On the Phase 4 seeded project, run build, tests and validation, then build the view.</td><td>Every requirement shows a state that comes from evidence records. The closure count equals the records.</td><td>A state comes from a hand edit with no record.</td></tr>
+<tr><td>Feed the checker a result record with a missing link and one with a missing evidence path.</td><td>Both are rejected with the reason.</td><td>Either one is accepted.</td></tr>
+<tr><td>Open the project view.</td><td>All requirements are listed, not only the latest few, with done and open shown. The owner can record acceptance.</td><td>A partial list, or no way to accept.</td></tr>
+<tr><td>Read the final acceptance record.</td><td>Each success criterion is marked met or not met, with evidence.</td><td>A criterion has no result or no evidence.</td></tr>
+</tbody></table></div>
+<h4>Reuse</h4>
+<ul>
+<li>The acceptance-result record and its checker.</li>
+<li>The per-requirement coverage status in the generated data.</li>
+<li>The truth-stage tokens.</li>
+<li>The unfilled execution-record template from 0.6.0.</li>
+<li>The product validation schema.</li>
+<li>The static acceptance hub.</li>
+</ul>
+<h4>Authority it changes (owner approval)</h4>
+<p>The status token list in <code>requirements.md</code>. The verification and validation result columns. The closure rule in the snapshot gate.</p>
+</section>
+
+<section class="phase" id="P7">
+<h3><span class="uid">P7</span>Prove it</h3>
+<p class="goal"><strong>Achieve:</strong> one real project runs through all steps at the level it chose. It has software and at least one non-code artifact. It includes a second discipline if a fitting project exists. The hosts run the released version. The cost and the value are measured.</p>
+<h4>Success</h4>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>Expected result</th><th>Failure looks like</th></tr></thead>
+<tbody>
+<tr><td>Run the pilot from intake to acceptance.</td><td>Every due document exists. Every success criterion is marked met or not met with evidence. The owner judges the documents useful.</td><td>A step is skipped, or a document was made only to pass a check.</td></tr>
+<tr><td>Hash the installed plugin files on each host.</td><td>They match the released version.</td><td>A host runs an older or unreleased build.</td></tr>
+<tr><td>Measure the agent cost and the owner effort per step, and the defects found before build.</td><td>A written result that shows where the framework costs more than it gives, step by step.</td><td>No measurement, or a claim with no data.</td></tr>
+</tbody></table></div>
+<h4>Open decisions</h4>
+<ul><li>Which project is the pilot (decided later, as agreed).</li></ul>
+</section>
+
+<hr>
+
+<section id="decisions">
+<h2>6. Decisions</h2>
+<h3>Made</h3>
+<ul>
+<li><strong>1a:</strong> promote a lifecycle guide. This reverses the 2026-06-12 do-not-promote decision. The promotion itself is Phase 1 work, with its own record.</li>
+<li><strong>2a:</strong> the working session reads the private reference material and writes an own-words knowledge base. Subagents do not read it. The owner approves each promotion.</li>
+<li><strong>Frame:</strong> the seven phases, with no timeline. Phase 5 starts early.</li>
+<li><strong>Kept from earlier:</strong> four requirement levels; needs capture replaces the <code>tw-grill</code> role (D8); one obligation per requirement, with "shall" (D9); requirement-quality scoring (D4); the hazard and failure lens (D7); the pilot is picked later.</li>
+<li><strong>Proposed for closing, owner to confirm:</strong> Q0 asked whether to keep the full framework, add one hard check, or cut to a lean core. The owner's direction of 2026-12-05 asks for the full process. So this plan reads Q0 as "keep the full framework, and make it lighter to run". Phase 7 measures the cost of each step.</li>
+</ul>
+<h3>Open, with the phase that needs them</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Decision</th><th>Needed by</th></tr></thead>
+<tbody>
+<tr><td>Where the backup goes. Whether the tracker hook goes.</td><td>Before we start</td></tr>
+<tr><td>The requirement store: tables with new columns, or typed records.</td><td>Before 5a</td></tr>
+<tr><td>The final step names, including what "product requirements" means. Who builds: a read-only master with a builder child, or the main session.</td><td>P1</td></tr>
+<tr><td>The source of software-engineering guidance. The first non-software discipline.</td><td>Before P2</td></tr>
+<tr><td>Where the project plan lives.</td><td>P3</td></tr>
+<tr><td>Approval of the authority changes listed in each phase.</td><td>Each phase</td></tr>
+<tr><td>Confirm the reading of Q0.</td><td>Now</td></tr>
+<tr><td>The pilot project.</td><td>P7</td></tr>
+</tbody></table></div>
+</section>
+
+<hr>
+
+<section id="rules">
+<h2>7. Rules that do not change</h2>
+<ul>
+<li>TraceWeaver stays advisory. Holds tell the user; they do not lock the user out.</li>
+<li>No public file holds private source text, close paraphrase, source IDs, licensed-source lists, private paths or names. No public file claims conformance with an outside standard.</li>
+<li>Agents never approve their own work. The owner approves requirements, promotions and acceptance.</li>
+<li>A graph receipt, when one is needed, comes from a real refresh. Nobody writes it by hand.</li>
+<li>Off-host model execution stays held.</li>
+<li>Each behaviour change shows a failing check first, then the passing check.</li>
+</ul>
+</section>
+
+<hr>
+
+<section id="method">
+<h2>8. How this plan was made</h2>
+<ul>
+<li>The owner rejected the first roadmap (<code>2026-12-05-001</code>) on 2026-12-05. It was a repo-hygiene and authority-mechanics plan with dates. It did not make TraceWeaver hold the process. Its useful parts are in "Before we start" and in Phase 5a.</li>
+<li>The owner set the frame: seven phases, each with a goal and a success definition, and no timeline. The owner also made decisions 1a and 2a.</li>
+<li>Five read-only mapping agents checked intake, the process map, guides and templates, hash rules and tick-off. They returned 149 facts with file and line. They did not read the private material.</li>
+<li>The orchestrating session read the private lifecycle candidate and the promotion checklist itself, under decision 2a. Nothing from them is copied here.</li>
+<li>Key numbers checked again by the orchestrating session: 111 requirements in the generated view against 128 IDs, 46 approved by the snapshot gate, and the closure of 3.</li>
+<li>Earlier evidence: the gap map of 2026-12-04 (92 checked gaps) and the claim verification of 2026-12-05. Both are kept outside this public repo, because they hold local paths.</li>
+<li>A different model then challenged the draft. It got the owner's direction word for word and was asked to disagree. It found that the plan covered every point, but that the draft again led with machinery and had checks that could pass while the owner's intent failed. These changes followed:
+<ul>
+<li>Each phase now ships thin first, on a small real project, and the owner judges it useful.</li>
+<li>5a now only removes checks, and it also stops the grind in new user projects.</li>
+<li>The fingerprints moved to 5b. The store decision moved before 5a.</li>
+<li>The guide test now uses seeded engineering defects, not the guide's own rules. The owner is named as the only reviewer of fidelity and close paraphrase.</li>
+<li>The intake now asks for the V&amp;V approach, not per-requirement V&amp;V. A check shows that different answers change the documents and gates.</li>
+<li>The mixed-discipline condition is relaxed to software plus one non-code artifact.</li>
+<li>PR 70's content now has a landing path.</li>
+<li>Q0 is put to the owner now.</li>
+</ul></li>
+<li>The challenger's claims that bootstrap writes a graph receipt into new projects and that five shipped templates carry the whole-file baseline hash were checked by the orchestrating session.</li>
+</ul>
+</section>
+
+</main>
+</body>
+</html>
