@@ -116,9 +116,9 @@ pre.mermaid { color: var(--muted); }
 <tr><td>The framework holds the steps of the process and the guideline for each step.</td><td>1</td><td>The user and any agent get the same answer to "where are we, what comes next, which document is due".</td></tr>
 <tr><td>The principles of systems engineering are condensed and reach the right agent at the right step.</td><td>2</td><td>Every step has one short guide, and the agent role at that step loads it. A test shows the guide changes what the agent does.</td></tr>
 <tr><td>Distill the engineering documentation again, legally, into our own reference knowledge base.</td><td>2</td><td>Each guide has an owner-approved promotion record. No source text, source ID or private path is in the public repo.</td></tr>
-<tr><td>Agents have the tools to do software engineering, other engineering and coding help.</td><td>2, 4</td><td>Writing guides and templates exist for each document, for software and for at least one other discipline.</td></tr>
+<tr><td>Agents have the tools to do software engineering, other engineering and coding help.</td><td>2, 4</td><td>Writing guides and templates exist for each document. They work for software, and they accept non-code artifacts so that other engineering work fits.</td></tr>
 <tr><td>At the start (grill, brainstorm, plan) the user sets the level of specification, the expected end documents, how items are verified and validated, and what success is.</td><td>3</td><td>A new project gets an approved one-page project plan with these four answers before any build starts.</td></tr>
-<tr><td>Traceability is built into the documents as work moves from user requirements to system requirements, product requirements and product, interface and design definitions.</td><td>4</td><td>A seeded project goes from need to verified requirement. Every document due at its level exists, and every link checks out.</td></tr>
+<tr><td>Traceability is built into the documents as work moves from user requirements to system requirements, product requirements and product, interface and design definitions.</td><td>4</td><td>The small real project goes from need to verified requirement. Every document due at its level exists, and every link checks out.</td></tr>
 <tr><td>A hash change must not force all reviews again. Hashes should show what changed, mainly in code.</td><td>5</td><td>A one-word edit to one requirement asks for one review, not a cascade. A code change names the requirements it touches.</td></tr>
 <tr><td>Apply the process through development, test and validation, and tick it off.</td><td>6</td><td>Each requirement shows its state from evidence. The user accepts against the success definition.</td></tr>
 <tr><td>(Implied) Show that it works.</td><td>7</td><td>One real project runs end to end, and the hosts run the new version.</td></tr>
@@ -152,7 +152,7 @@ pre.mermaid { color: var(--muted); }
 <li><strong>Intake.</strong> No skill asks the user for a level of specification, the end documents or the V&amp;V approach. The agent picks the work level L0 to L3 by a fixed risk rule. Bootstrap writes L0 by default. Success is asked only in optional steps, and the Intent Contract has no field for it.</li>
 <li><strong>Process map.</strong> No step list with entry and exit checks exists. The gate engine expects gate definitions as input, and none ship. The 12-state lifecycle candidate (review and control states) is already public under root <code>skills/</code>, but it is not packaged. The 2026-06-12 decision folded it into <code>tw-auto</code>, and that fold-in was never done. <code>tw-auto</code> now runs approved work only and has no design step. The typed lifecycle record model (17 record types, 21 relation types) exists, but it is not on the working path. L0 to L3 scale only the V&amp;V setup. They do not scale requirements review, design review, validation planning, acceptance or the document set.</li>
 <li><strong>Guides.</strong> There are 12 guides (2,050 lines), mostly written for agents. The architecture, interface, design and gate guides only review. They do not help an agent write the document. Most of the 28 TraceWeaver wrappers load no guide, among them the router <code>tw-auto</code> and the build skill <code>tw-work</code>. No guide covers software-engineering practice or non-software disciplines.</li>
-<li><strong>Hashes.</strong> Every hash that covers requirements is a whole-file hash. A one-word edit to one requirement makes 18 files fail a check until they are updated. 12 more files cite the old value. At least two model reviews follow. No check names the requirement or code that is affected. The graph receipt covers 1,423 of 1,426 tracked files, so almost every commit needs a refresh. The grind also ships to users: bootstrap writes a graph receipt into each new project, and five shipped templates carry the whole-file baseline hash.</li>
+<li><strong>Hashes.</strong> Every hash that covers requirements is a whole-file hash. A one-word edit to one requirement touches about 30 files. In a trial edit, two checks failed at once: the snapshot gate and the generated views. The code shows about 16 more files whose checks fail until they are updated. 12 more files cite the old value. At least two model reviews follow. No check names the requirement or code that is affected. The graph receipt covers 1,423 of 1,426 tracked files, so almost every commit needs a refresh. The grind also ships to users: bootstrap writes a graph receipt into each new project, and five shipped templates carry the whole-file baseline hash.</li>
 <li><strong>Tick-off.</strong> A requirement has no "verified" or "validated" state. Verification and validation results are free text: 87 verification rows hold 86 different strings. No record says "requirement X verified by Y on date Z, result R". Closure counts 4 acceptance records against a 111-row list, and nothing gates on it. No view shows every requirement as done or open.</li>
 </ul>
 </section>
@@ -214,7 +214,7 @@ pre.mermaid { color: var(--muted); }
 <thead><tr><th>Check</th><th>Expected result</th><th>Failure looks like</th></tr></thead>
 <tbody>
 <tr><td>Restore the backup into an empty folder and compare it with the old checkout.</td><td>No difference, and every checksum matches.</td><td>A missing file or ref, or a checksum mismatch.</td></tr>
-<tr><td>Run the public-boundary smoke on <code>main</code> with patterns for home paths and private names.</td><td>No hit.</td><td>Any private path or name is still found.</td></tr>
+<tr><td>Run the public-boundary smoke on <code>main</code> with patterns for home paths and private names. The name patterns stay in an untracked local file, because a committed list would itself name the private sources.</td><td>No hit.</td><td>Any private path or name is still found.</td></tr>
 <tr><td>Make a test commit and read <code>git show --stat HEAD</code>.</td><td>No <code>issues.jsonl</code> change.</td><td>The tracker export is in the commit.</td></tr>
 </tbody></table></div>
 <h4>Owner decisions</h4>
@@ -275,7 +275,7 @@ pre.mermaid { color: var(--muted); }
 
 <section class="phase" id="P2">
 <h3><span class="uid">P2</span>The right knowledge at the right step</h3>
-<p class="goal"><strong>Achieve:</strong> an own-words reference knowledge base, with one short guide per step. Each guide tells the agent how to write the step's documents and how to check them. The agent role at that step loads only its guide. It covers systems engineering and software engineering, and at least one other discipline.</p>
+<p class="goal"><strong>Achieve:</strong> an own-words reference knowledge base, with one short guide per step. Each guide tells the agent how to write the step's documents and how to check them. The agent role at that step loads only its guide. It covers systems engineering and software engineering. It leaves room for other disciplines, starting with the one the owner picks.</p>
 <h4>Work</h4>
 <ul>
 <li>The working session reads the private reference material (owner decision 2a). Subagents do not read it.</li>
@@ -309,7 +309,7 @@ pre.mermaid { color: var(--muted); }
 <p>The promotion status file. Each guide's promotion record. The pinned wrappers that load the guides, with their re-pins.</p>
 <h4>Open decisions</h4>
 <ul>
-<li>Where the software-engineering guidance comes from: new private reference material, or general knowledge written under the Promotion Rule's allowed inputs. This decision is needed before Phase 2 starts.</li>
+<li>Where the software-engineering guidance comes from. This decision is needed before Phase 2 starts.</li>
 <li>Which non-software discipline comes first.</li>
 </ul>
 </section>
@@ -410,17 +410,17 @@ pre.mermaid { color: var(--muted); }
 <div class="table-wrap"><table>
 <thead><tr><th>Check</th><th>Expected result</th><th>Failure looks like</th></tr></thead>
 <tbody>
-<tr><td>Change one word in one requirement on a scratch branch of this repo. Count the files that must change and the reviews asked for.</td><td>After 5a: no check fails on hash lines alone, and one review is asked for, of that requirement only. After 5b: only that requirement's row and its generated view change. (Today: 18 files fail a check, and at least two reviews follow.)</td><td>The cascade still happens.</td></tr>
+<tr><td>Change one word in one requirement on a scratch branch of this repo. Count the files that must change and the reviews asked for.</td><td>After 5a: no check fails on hash lines alone, and one review is asked for, of that requirement only. After 5b: only that requirement's row and its generated view change. (Today: about 18 files must be updated before their checks pass, and at least two reviews follow.)</td><td>The cascade still happens.</td></tr>
 <tr><td>Bootstrap a fresh project. Change one word in one of its requirements and commit.</td><td>No receipt refresh and no hash update is needed. At most one review is asked for.</td><td>The user's project grinds the same way as this repo.</td></tr>
 <tr><td>Make a formatting-only edit, such as whitespace or table layout.</td><td>No review is asked for.</td><td>A review is asked for.</td></tr>
 <tr><td>Push a normal docs commit with no receipt refresh.</td><td>CI passes and shows a warning that the receipt is stale.</td><td>CI fails on a stale receipt.</td></tr>
 <tr><td>Change a code file that carries <code>req=</code> markers.</td><td>The output names exactly those requirements and their verifications.</td><td>It names none, or every requirement.</td></tr>
-<tr><td>(5b) Change one system requirement in the Phase 4 seeded project.</td><td>Only its children, its design items and its tests are marked.</td><td>Unlinked items are marked, or linked items are missed.</td></tr>
+<tr><td>(5b) Change one system requirement in the small real project.</td><td>Only its children, its design items and its tests are marked.</td><td>Unlinked items are marked, or linked items are missed.</td></tr>
 <tr><td>(5b) Clear a mark with no change.</td><td>The earlier review stays valid, and who looked is recorded.</td><td>The review is cancelled anyway.</td></tr>
 </tbody></table></div>
 <h4>Reuse</h4>
 <ul>
-<li>Code markers: 826 marker lines in 473 files, naming 95 of the 128 requirements. The scanner already takes changed files.</li>
+<li>Code markers: more than 800 marker lines in about 470 files, naming most of the requirements. The scanner already takes changed files.</li>
 <li>The matrix code-anchor table, already exported as JSON.</li>
 <li>The per-requirement staleness check in <code>tw-lifecycle</code>, which returns only the requirements to check again.</li>
 <li>The review-series mechanical change kinds.</li>
@@ -446,7 +446,7 @@ pre.mermaid { color: var(--muted); }
 <div class="table-wrap"><table>
 <thead><tr><th>Check</th><th>Expected result</th><th>Failure looks like</th></tr></thead>
 <tbody>
-<tr><td>On the Phase 4 seeded project, run build, tests and validation, then build the view.</td><td>Every requirement shows a state that comes from evidence records. The closure count equals the records.</td><td>A state comes from a hand edit with no record.</td></tr>
+<tr><td>On the small real project, run build, tests and validation, then build the view.</td><td>Every requirement shows a state that comes from evidence records. The closure count equals the records.</td><td>A state comes from a hand edit with no record.</td></tr>
 <tr><td>Feed the checker a result record with a missing link and one with a missing evidence path.</td><td>Both are rejected with the reason.</td><td>Either one is accepted.</td></tr>
 <tr><td>Open the project view.</td><td>All requirements are listed, not only the latest few, with done and open shown. The owner can record acceptance.</td><td>A partial list, or no way to accept.</td></tr>
 <tr><td>Read the final acceptance record.</td><td>Each success criterion is marked met or not met, with evidence.</td><td>A criterion has no result or no evidence.</td></tr>
@@ -489,19 +489,20 @@ pre.mermaid { color: var(--muted); }
 <li><strong>2a:</strong> the working session reads the private reference material and writes an own-words knowledge base. Subagents do not read it. The owner approves each promotion.</li>
 <li><strong>Frame:</strong> the seven phases, with no timeline. Phase 5 starts early.</li>
 <li><strong>Kept from earlier:</strong> four requirement levels; needs capture replaces the <code>tw-grill</code> role (D8); one obligation per requirement, with "shall" (D9); requirement-quality scoring (D4); the hazard and failure lens (D7); the pilot is picked later.</li>
-<li><strong>Proposed for closing, owner to confirm:</strong> Q0 asked whether to keep the full framework, add one hard check, or cut to a lean core. The owner's direction of 2026-12-05 asks for the full process. So this plan reads Q0 as "keep the full framework, and make it lighter to run". Phase 7 measures the cost of each step.</li>
+<li><strong>Q0 stays open.</strong> Q0 asks whether to keep the full framework, add one hard check, or cut to a lean core. The owner's direction of 2026-12-05 asks for the full process, so the lean-core option no longer fits it. Whether to add one hard check stays open. Phase 7 measures the cost of each step to inform it.</li>
 </ul>
 <h3>Open, with the phase that needs them</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Decision</th><th>Needed by</th></tr></thead>
 <tbody>
 <tr><td>Where the backup goes. Whether the tracker hook goes.</td><td>Before we start</td></tr>
+<tr><td>Which small real project carries the thin-first slices of Phases 1, 2, 4 and 6.</td><td>Before P1</td></tr>
 <tr><td>The requirement store: tables with new columns, or typed records.</td><td>Before 5a</td></tr>
 <tr><td>The final step names, including what "product requirements" means. Who builds: a read-only master with a builder child, or the main session.</td><td>P1</td></tr>
 <tr><td>The source of software-engineering guidance. The first non-software discipline.</td><td>Before P2</td></tr>
 <tr><td>Where the project plan lives.</td><td>P3</td></tr>
 <tr><td>Approval of the authority changes listed in each phase.</td><td>Each phase</td></tr>
-<tr><td>Confirm the reading of Q0.</td><td>Now</td></tr>
+<tr><td>Q0: whether to add one hard check.</td><td>After P7</td></tr>
 <tr><td>The pilot project.</td><td>P7</td></tr>
 </tbody></table></div>
 </section>
@@ -540,7 +541,7 @@ pre.mermaid { color: var(--muted); }
 <li>The intake now asks for the V&amp;V approach, not per-requirement V&amp;V. A check shows that different answers change the documents and gates.</li>
 <li>The mixed-discipline condition is relaxed to software plus one non-code artifact.</li>
 <li>PR 70's content now has a landing path.</li>
-<li>Q0 is put to the owner now.</li>
+<li>Q0 is narrowed: the lean-core option no longer fits the owner's direction.</li>
 </ul></li>
 <li>The challenger's claims that bootstrap writes a graph receipt into new projects and that five shipped templates carry the whole-file baseline hash were checked by the orchestrating session.</li>
 </ul>
